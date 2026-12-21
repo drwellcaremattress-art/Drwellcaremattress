@@ -136,6 +136,7 @@ function ProductListingContent({
         const dbGroups = new Map<string, any[]>();
         res.data.forEach((p: any) => {
           const bName = cleanName(p.name).toLowerCase().trim();
+          if (bName === 'natural latex' || (p.slug || '').toLowerCase().includes('natural-latex')) return;
           if (!dbGroups.has(bName)) {
             dbGroups.set(bName, []);
           }

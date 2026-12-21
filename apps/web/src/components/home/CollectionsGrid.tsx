@@ -66,12 +66,6 @@ const DEFAULT_COLLECTIONS: CollectionItem[] = [
     slug: "lax-o-bond",
     image: "https://res.cloudinary.com/m1dy2af4/image/upload/v1785319695/file_bcj6d8.png",
     tag: "Heavy Weight Ortho"
-  },
-  {
-    name: "Natural Latex",
-    slug: "natural-latex",
-    image: "https://res.cloudinary.com/m1dy2af4/image/upload/v1785320199/file_lonbmq.png",
-    tag: "100% Organic"
   }
 ];
 

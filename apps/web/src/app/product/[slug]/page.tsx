@@ -19,6 +19,9 @@ interface PageProps {
 export default async function ProductPage({ params }: PageProps) {
   // Use params.slug directly in Next.js 14 App Router
   const { slug } = params;
+  if (slug.toLowerCase().includes('natural-latex')) {
+    notFound();
+  }
 
   const productCatalog = [...PRODUCT_CATALOG];
   let dbProduct: any = null;

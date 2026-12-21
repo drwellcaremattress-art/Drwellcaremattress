@@ -88,17 +88,6 @@ const ROW_ONE_PRODUCTS: MarqueeProduct[] = [
 
 const ROW_TWO_PRODUCTS: MarqueeProduct[] = [
   {
-    id: 'natural-latex-6',
-    title: 'Natural Latex Pin-Core',
-    subtitle: 'Continuous Airflow Micro-Vents',
-    category: 'Latex Series',
-    price: '₹19,260',
-    image: 'https://res.cloudinary.com/m1dy2af4/image/upload/v1785309265/file_ivsmr0.png',
-    slug: 'natural-latex',
-    badge: 'HYPOALLERGENIC',
-    glowColor: 'rgba(16, 185, 129, 0.35)',
-  },
-  {
     id: 'memory-bond-plus',
     title: 'Memory Bond Plus',
     subtitle: 'Memory Foam + Rebonded Spine Core',
