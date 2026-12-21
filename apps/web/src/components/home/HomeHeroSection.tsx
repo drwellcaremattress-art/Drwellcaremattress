@@ -228,7 +228,7 @@ export function HomeHeroSection() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch lg:min-h-[540px] xl:min-h-[570px]">
         {/* ── LEFT COLUMN: Main Bedroom Hero Carousel (~62% width) ── */}
         <div
-          className="lg:col-span-7 xl:col-span-8 relative rounded-3xl overflow-hidden shadow-[0_20px_50px_-15px_rgba(15,23,42,0.12),0_0_1px_1px_rgba(0,0,0,0.05)] border border-slate-200/80 bg-white aspect-[3/2] flex items-center justify-center group"
+          className="lg:col-span-7 xl:col-span-8 relative w-full min-h-[240px] sm:min-h-[340px] lg:min-h-[540px] rounded-3xl overflow-hidden shadow-[0_20px_50px_-15px_rgba(15,23,42,0.12),0_0_1px_1px_rgba(0,0,0,0.05)] border border-slate-200/80 bg-white aspect-[3/2] group"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
@@ -316,8 +316,8 @@ export function HomeHeroSection() {
               />
             </div>
 
-            {/* Top-Left Festive Privilege Badge */}
-            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/90 backdrop-blur-md text-white text-[11px] font-black tracking-wide shadow-sm pointer-events-none">
+            {/* Top-Left Festive Privilege Badge (hidden on mobile) */}
+            <div className="hidden sm:flex absolute top-3 left-3 sm:top-4 sm:left-4 z-10 items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/90 backdrop-blur-md text-white text-[11px] font-black tracking-wide shadow-sm pointer-events-none">
               <Flame size={13} className="text-yellow-200 fill-yellow-200" />
               <span>LIMITED FESTIVAL SPECIAL</span>
             </div>
@@ -395,8 +395,8 @@ export function HomeHeroSection() {
               </div>
             )}
 
-            {/* Live Showcase Tag (Top-Left) */}
-            <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 pointer-events-none">
+            {/* Live Showcase Tag (Top-Left, hidden on mobile) */}
+            <div className="hidden sm:flex absolute top-3 left-3 z-10 items-center gap-1.5 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 pointer-events-none">
               <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
               <p className="text-[10px] sm:text-[11px] font-black text-white tracking-wide uppercase">
                 {offer.showcaseCardTitle || 'DR. WELL CARE LAB · LIVE DEMO'}
