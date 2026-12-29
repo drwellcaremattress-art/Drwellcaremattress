@@ -58,6 +58,33 @@ export default function RootLayout({
             window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
             window.gtag('js', new Date());
             window.gtag('config', 'AW-18362426776');
+            // Only retain a source flag for same-tab navigation, never the click ID.
+            var query = new URLSearchParams(location.search);
+            var source = (query.get('utm_source') || '').toLowerCase();
+            var medium = (query.get('utm_medium') || '').toLowerCase();
+            var fromAds = ['gclid', 'gbraid', 'wbraid'].some(function (key) {
+              return !!(query.get(key) || '').trim();
+            }) || (['google', 'googleads', 'youtube'].includes(source) &&
+              ['cpc', 'ppc', 'paid', 'paidsearch', 'paid_search', 'paidvideo', 'display', 'cpv'].includes(medium));
+            try {
+              var refKey = 'dwc.adsUntil';
+              var reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+              if (!fromAds && !source && !medium && !query.has('fbclid') &&
+                  (reload || document.referrer.startsWith(location.origin + '/'))) {
+                fromAds = Number(sessionStorage.getItem(refKey)) > Date.now();
+              }
+              if (fromAds) sessionStorage.setItem(refKey, String(Date.now() + 1800000));
+              else sessionStorage.removeItem(refKey);
+            } catch {}
+            function markWhatsApp(link) {
+              if (!fromAds || !link || link.hostname !== 'wa.me' || link.pathname !== '/919962705879') return;
+              var url = new URL(link.href);
+              var message = url.searchParams.get('text') || '';
+              if (message.includes('Ref: Google Ads')) return;
+              url.searchParams.set('text', message + (message ? String.fromCharCode(10) : '') + 'Ref: Google Ads');
+              link.href = url.href;
+            }
+            document.querySelectorAll('a[href^="https://wa.me/919962705879"]').forEach(markWhatsApp);
             document.addEventListener('click', function (event) {
               if (!event.isTrusted || !(event.target instanceof Element)) return;
               var link = event.target.closest('a[href]');
@@ -67,6 +94,7 @@ export default function RootLayout({
                 label = 'ipv-CNL9o9UdEJjL8bNE';
               } else if (link.protocol === 'whatsapp:' ||
                 (link.protocol === 'https:' && ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(link.hostname))) {
+                markWhatsApp(link);
                 label = 'liR-CLGfoNUdEJjL8bNE';
               } else return;
               window.gtag('event', 'conversion', {
