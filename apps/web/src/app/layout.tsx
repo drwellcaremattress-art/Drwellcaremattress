@@ -49,6 +49,38 @@ export default function RootLayout({
             fbq('track', 'PageView');
           `}
         </Script>
+        <Script id="dwc-google-ads" strategy="afterInteractive">
+          {`
+          (function () {
+            if (window.dwcAdsReady || /^\\/(admin|dealer)(\\/|$)/.test(location.pathname)) return;
+            window.dwcAdsReady = true;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', 'AW-18362426776');
+            document.addEventListener('click', function (event) {
+              if (!event.isTrusted || !(event.target instanceof Element)) return;
+              var link = event.target.closest('a[href]');
+              if (!link || /^\\/(admin|dealer)(\\/|$)/.test(location.pathname)) return;
+              var label;
+              if (link.protocol === 'tel:') {
+                label = 'ipv-CNL9o9UdEJjL8bNE';
+              } else if (link.protocol === 'whatsapp:' ||
+                (link.protocol === 'https:' && ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(link.hostname))) {
+                label = 'liR-CLGfoNUdEJjL8bNE';
+              } else return;
+              window.gtag('event', 'conversion', {
+                send_to: 'AW-18362426776/' + label,
+                value: 1.0, currency: 'INR', transport_type: 'beacon'
+              });
+            }, true);
+            var tag = document.createElement('script');
+            tag.async = true;
+            tag.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18362426776';
+            document.head.appendChild(tag);
+          })();
+          `}
+        </Script>
       </head>
       <body className={`${inter.variable} ${poppins.variable} ${dmSans.variable} ${workSans.variable} font-body bg-surface text-ink min-h-screen flex flex-col`}>
         <noscript>
