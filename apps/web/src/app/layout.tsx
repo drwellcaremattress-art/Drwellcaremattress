@@ -55,9 +55,11 @@ export default function RootLayout({
             if (window.dwcAdsReady || /^\\/(admin|dealer)(\\/|$)/.test(location.pathname)) return;
             window.dwcAdsReady = true;
             window.dataLayer = window.dataLayer || [];
-            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-            window.gtag('js', new Date());
-            window.gtag('config', 'AW-18362426776');
+            window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+            var tag = document.createElement('script');
+            tag.async = true;
+            tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M3SZ8B28';
+            document.head.appendChild(tag);
             // Only retain a source flag for same-tab navigation, never the click ID.
             var query = new URLSearchParams(location.search);
             var source = (query.get('utm_source') || '').toLowerCase();
@@ -89,23 +91,8 @@ export default function RootLayout({
               if (!event.isTrusted || !(event.target instanceof Element)) return;
               var link = event.target.closest('a[href]');
               if (!link || /^\\/(admin|dealer)(\\/|$)/.test(location.pathname)) return;
-              var label;
-              if (link.protocol === 'tel:') {
-                label = 'ipv-CNL9o9UdEJjL8bNE';
-              } else if (link.protocol === 'whatsapp:' ||
-                (link.protocol === 'https:' && ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(link.hostname))) {
-                markWhatsApp(link);
-                label = 'liR-CLGfoNUdEJjL8bNE';
-              } else return;
-              window.gtag('event', 'conversion', {
-                send_to: 'AW-18362426776/' + label,
-                value: 1.0, currency: 'INR', transport_type: 'beacon'
-              });
+              markWhatsApp(link);
             }, true);
-            var tag = document.createElement('script');
-            tag.async = true;
-            tag.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18362426776';
-            document.head.appendChild(tag);
           })();
           `}
         </Script>
