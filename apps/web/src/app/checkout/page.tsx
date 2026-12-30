@@ -8,7 +8,6 @@ import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import Script from 'next/script';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -22,7 +21,7 @@ const checkoutSchema = z.object({
   city: z.string().min(2, "City is required"),
   state: z.string().min(2, "State is required"),
   pinCode: z.string().min(6, "Valid 6-digit PIN code is required"),
-  payment: z.enum(["razorpay", "cod"]),
+  payment: z.enum(["phonepe", "cod"]),
 });
 type CheckoutFormData = z.infer<typeof checkoutSchema>;
 
@@ -50,7 +49,7 @@ export default function CheckoutPage() {
       city: '',
       state: 'Tamil Nadu',
       pinCode: '',
-      payment: 'razorpay'
+      payment: 'phonepe'
     }
   });
   const { register, handleSubmit, formState: { errors: formErrors }, setValue, watch } = form;
@@ -59,6 +58,72 @@ export default function CheckoutPage() {
   const [loading, setLoading] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<any | null>(null);
   const [savedAddresses, setSavedAddresses] = useState<any[]>([]);
+
+  // Handle PhonePe redirect callback (?phonepeOrderId=...)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const phonepeOrderId = params.get('phonepeOrderId');
+    if (!phonepeOrderId) return;
+
+    const pendingStr = localStorage.getItem('drwell_pending_phonepe_order');
+    if (!pendingStr) return;
+
+    let pending: any = null;
+    try {
+      pending = JSON.parse(pendingStr);
+    } catch {
+      return;
+    }
+
+    setLoading(true);
+    fetch(`/api/phonepe/status?merchantOrderId=${encodeURIComponent(phonepeOrderId)}`)
+      .then((res) => res.json())
+      .then(async (statusData) => {
+        window.history.replaceState(null, '', '/checkout');
+        if (statusData.success) {
+          const finalPayload = {
+            ...pending.baseOrderPayload,
+            paymentStatus: 'paid',
+            paymentRef: statusData.transactionId,
+            paymentGateway: 'phonepe',
+            paymentMethod: 'phonepe',
+          };
+          const res = await fetch('/api/orders', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(pending.token ? { Authorization: `Bearer ${pending.token}` } : {}),
+            },
+            body: JSON.stringify(finalPayload),
+          });
+          const createdOrderObj = res.ok
+            ? await res.json()
+            : { ...finalPayload, _id: phonepeOrderId, createdAt: new Date().toISOString() };
+          setConfirmedOrder({
+            ...createdOrderObj,
+            total: createdOrderObj.total || createdOrderObj.totalPrice || pending.total,
+            totalPrice: createdOrderObj.totalPrice || createdOrderObj.total || pending.total,
+            items: createdOrderObj.items || createdOrderObj.orderItems || finalPayload.orderItems,
+          });
+          saveOrderToAccountHistory(phonepeOrderId, pending.items, pending.total, pending.formData);
+          localStorage.removeItem('drwell_pending_phonepe_order');
+          clearCart();
+        } else {
+          localStorage.removeItem('drwell_pending_phonepe_order');
+          alert(
+            statusData.state === 'PENDING'
+              ? 'Your PhonePe payment is still pending. Please check Order History shortly.'
+              : 'PhonePe payment failed or was cancelled. Please try again.'
+          );
+        }
+      })
+      .catch((err) => {
+        console.error('PhonePe status verification error:', err);
+        alert('Could not verify PhonePe payment status. Please contact support.');
+      })
+      .finally(() => setLoading(false));
+  }, []);
 
   useEffect(() => {
     let fName = '';
@@ -370,106 +435,38 @@ export default function CheckoutPage() {
       }
     };
 
-    // --- RAZORPAY PAYMENT FLOW ---
-    if (data.payment === 'razorpay') {
+    // --- PHONEPE PAYMENT FLOW ---
+    if (data.payment === 'phonepe') {
       try {
-        const createRes = await fetch('/api/razorpay/create-order', {
+        localStorage.setItem(
+          'drwell_pending_phonepe_order',
+          JSON.stringify({ baseOrderPayload, items, total, formData: data, token })
+        );
+
+        const redirectUrl = `${window.location.origin}/checkout?phonepeOrderId=${encodeURIComponent(orderNumber)}`;
+        const createRes = await fetch('/api/phonepe/create-payment', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             amount: total,
-            receipt: orderNumber,
-          })
+            merchantOrderId: orderNumber,
+            redirectUrl,
+          }),
         });
 
-        const rzpData = await createRes.json();
-
-        if (!createRes.ok || !rzpData.id) {
-          alert('Failed to initiate Razorpay payment: ' + (rzpData.message || 'Server error'));
+        const phonepeData = await createRes.json();
+        if (!createRes.ok || !phonepeData.redirectUrl) {
+          localStorage.removeItem('drwell_pending_phonepe_order');
+          alert('Failed to initiate PhonePe payment: ' + (phonepeData.message || 'Server error'));
           setLoading(false);
           return;
         }
 
-        const options = {
-          key: rzpData.key,
-          amount: rzpData.amount,
-          currency: rzpData.currency,
-          name: 'Dr. Well Care',
-          description: 'Orthopaedic & Wellness Mattress Order',
-          image: '/images/logo.png',
-          order_id: rzpData.id,
-          handler: async function (response: any) {
-            setLoading(true);
-            try {
-              const verifyRes = await fetch('/api/razorpay/verify-payment', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  razorpay_order_id: response.razorpay_order_id,
-                  razorpay_payment_id: response.razorpay_payment_id,
-                  razorpay_signature: response.razorpay_signature,
-                })
-              });
-              const verifyData = await verifyRes.json();
-
-              if (verifyData.success) {
-                await finalizeOrder({
-                  paymentStatus: 'paid',
-                  paymentRef: response.razorpay_payment_id,
-                  paymentGateway: 'razorpay',
-                });
-              } else {
-                alert('Payment verification failed: ' + (verifyData.message || 'Invalid signature'));
-                setLoading(false);
-              }
-            } catch (err) {
-              console.error('Payment verification request failed:', err);
-              alert('Error verifying payment. Please contact support.');
-              setLoading(false);
-            }
-          },
-          modal: {
-            ondismiss: function () {
-              setLoading(false);
-            }
-          },
-          prefill: {
-            name: `${data.firstName} ${data.lastName || ''}`.trim(),
-            email: data.email || session?.user?.email || '',
-            contact: data.phone,
-          },
-          theme: {
-            color: '#0682E4',
-          }
-        };
-
-        if (typeof (window as any).Razorpay === 'undefined') {
-          const script = document.createElement('script');
-          script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-          script.onload = () => {
-            const rzp = new (window as any).Razorpay(options);
-            rzp.on('payment.failed', function (response: any) {
-              setLoading(false);
-              alert('Payment failed: ' + (response.error?.description || 'Unknown error'));
-            });
-            rzp.open();
-          };
-          script.onerror = () => {
-            alert('Failed to load Razorpay SDK. Please check your network connection.');
-            setLoading(false);
-          };
-          document.body.appendChild(script);
-        } else {
-          const rzp = new (window as any).Razorpay(options);
-          rzp.on('payment.failed', function (response: any) {
-            setLoading(false);
-            alert('Payment failed: ' + (response.error?.description || 'Unknown error'));
-          });
-          rzp.open();
-        }
+        window.location.href = phonepeData.redirectUrl;
       } catch (err: any) {
-        console.error('Razorpay init error:', err);
-        alert('Could not start payment gateway: ' + err.message);
+        console.error('PhonePe init error:', err);
+        localStorage.removeItem('drwell_pending_phonepe_order');
+        alert('Could not start PhonePe payment gateway: ' + err.message);
         setLoading(false);
       }
     } else {
@@ -483,7 +480,6 @@ export default function CheckoutPage() {
 
   return (
     <div className="bg-slate-50 min-h-screen py-12 font-body relative">
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       
       {/* ORDER CONFIRMATION & INVOICE MODAL */}
       {confirmedOrder && (
@@ -757,11 +753,11 @@ export default function CheckoutPage() {
             </h2>
             
             <div className="space-y-3">
-              <label className={`flex items-center gap-4 p-4 border rounded-2xl cursor-pointer transition-all ${formData.payment === 'razorpay' ? 'border-[#0682E4] bg-[#0682E4]/5 ring-1 ring-[#0682E4]' : 'border-slate-200 hover:bg-slate-50'}`}>
-                <input {...register("payment")} type="radio" value="razorpay" className="text-[#0682E4] focus:ring-[#0682E4] h-5 w-5" />
+              <label className={`flex items-center gap-4 p-4 border rounded-2xl cursor-pointer transition-all ${formData.payment === 'phonepe' ? 'border-[#0682E4] bg-[#0682E4]/5 ring-1 ring-[#0682E4]' : 'border-slate-200 hover:bg-slate-50'}`}>
+                <input {...register("payment")} type="radio" value="phonepe" className="text-[#0682E4] focus:ring-[#0682E4] h-5 w-5" />
                 <div className="flex-grow">
-                  <span className="font-extrabold text-[#0B1A2A] text-sm block">Razorpay / Google Pay / PhonePe / UPI / Credit Cards</span>
-                  <span className="text-xs text-slate-500">Instant 256-bit SSL encrypted online payment</span>
+                  <span className="font-extrabold text-[#0B1A2A] text-sm block">PhonePe / UPI / Credit &amp; Debit Cards / NetBanking</span>
+                  <span className="text-xs text-slate-500">Instant 256-bit SSL encrypted online payment via PhonePe</span>
                 </div>
                 <QrCode className="w-6 h-6 text-[#0682E4] shrink-0" />
               </label>
