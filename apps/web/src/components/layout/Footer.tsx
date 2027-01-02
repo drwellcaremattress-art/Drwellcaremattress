@@ -100,38 +100,41 @@ export function Footer() {
                   Shop
                 </h3>
                 <ul className="space-y-2.5 text-[#a7c4c5] text-sm font-medium">
-                  <li>
-                    <Link href="/collections?type=Pocket+Spring" className="hover:text-white transition-colors flex items-center gap-2.5 group">
-                      <div className="w-6 h-6 rounded-md bg-[#0682E4]/20 flex items-center justify-center text-[#0682E4] group-hover:bg-[#0682E4] group-hover:text-white transition-colors">
-                        <ShieldCheck className="w-3.5 h-3.5" />
-                      </div>
-                      <span>Pocket Spring</span>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/collections?type=Luxury+HR+Series" className="hover:text-white transition-colors flex items-center gap-2.5 group">
-                      <div className="w-6 h-6 rounded-md bg-[#6CB50E]/20 flex items-center justify-center text-[#6CB50E] group-hover:bg-[#6CB50E] group-hover:text-white transition-colors">
-                        <Sparkles className="w-3.5 h-3.5" />
-                      </div>
-                      <span>Luxury HR Series</span>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/collections?type=Latex" className="hover:text-white transition-colors flex items-center gap-2.5 group">
-                      <div className="w-6 h-6 rounded-md bg-[#22c55e]/20 flex items-center justify-center text-[#22c55e] group-hover:bg-[#22c55e] group-hover:text-white transition-colors">
-                        <Wind className="w-3.5 h-3.5" />
-                      </div>
-                      <span>Natural Latex Range</span>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/collections?type=Memory+Foam" className="hover:text-white transition-colors flex items-center gap-2.5 group">
-                      <div className="w-6 h-6 rounded-md bg-[#60a5fa]/20 flex items-center justify-center text-[#60a5fa] group-hover:bg-[#60a5fa] group-hover:text-white transition-colors">
-                        <Cloud className="w-3.5 h-3.5" />
-                      </div>
-                      <span>Memory Foam Range</span>
-                    </Link>
-                  </li>
+                  {[
+                    ['mona-lite','Mona Softy'], ['ecolatex-6','Eco Latex'], ['memory-dump-6','Memory Dump'],
+                    ['luxoria','Luxoria'], ['luxoria-latex','Luxoria Latex']
+                  ].map(([slug,name]) => <li key={slug}><Link href={'/product/' + slug} className="hover:text-white">{name}</Link></li>)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                   <li>
                     <Link href="/collections" className="hover:text-white transition-colors flex items-center gap-2.5 group text-white/90">
                       <div className="w-6 h-6 rounded-md bg-white/10 flex items-center justify-center text-white group-hover:bg-[#0682E4] transition-colors">

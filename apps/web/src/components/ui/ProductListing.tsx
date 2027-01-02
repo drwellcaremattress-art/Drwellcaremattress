@@ -1,5 +1,6 @@
 "use client";
 
+import { ModelName } from '@/components/ui/ModelName';
 import { featured } from '@/lib/storefront';
 import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import Image from 'next/image';
@@ -331,7 +332,7 @@ function ProductListingContent({
 
   if (homeCollection) {
     const query = headingTitle ? searchParams?.get('search')?.trim() || '' : '';
-    const group = headingTitle ? typeParam || '' : '';
+    const group = headingTitle && typeParam && ['Pocket Spring','Latex','Memory Foam'].includes(typeParam) ? typeParam : '';
     const cards = featured(products, query, group);
     if (sortBy.startsWith('Price')) {
       cards.sort((a, b) => (a.priceValue - b.priceValue) * (sortBy === 'Price: Low to High' ? 1 : -1));
@@ -365,7 +366,7 @@ function ProductListingContent({
                 </button>
               </div>
               <div className="flex flex-1 flex-col px-1 pt-5 pb-4">
-                <h3 className="font-heading text-2xl font-black">{product.title}</h3>
+                <h3 className="font-heading text-2xl font-black"><ModelName name={product.title} /></h3>
                 <p className="mt-1 mb-4 text-sm leading-6 text-slate-600">{product.feel}</p>
                 <div className="mt-auto border-t border-slate-100 pt-4 flex flex-wrap justify-between gap-2 text-sm font-semibold">
                   <span>{formatThicknessDisplay(product.thickness)} thick</span>

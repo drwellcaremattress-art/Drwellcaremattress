@@ -1,5 +1,6 @@
 "use client";
 
+import { ModelName } from '@/components/ui/ModelName';
 import { featured } from '@/lib/storefront';
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
@@ -67,14 +68,6 @@ export function Navbar() {
             </Link>
             <Link href="/collections" className="hover:text-[#0682E4] transition-colors relative group">
               Products
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0682E4] group-hover:w-full transition-all duration-300"></span>
-            </Link>
-            <Link href="/collections?type=Luxury+HR+Series" className="hover:text-[#6CB50E] transition-colors relative group text-[#6CB50E] font-bold flex items-center gap-1 bg-[#6CB50E]/10 px-3 py-1.5 rounded-full border border-[#6CB50E]/30">
-              Luxury HR Series
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#6CB50E] group-hover:w-full transition-all duration-300"></span>
-            </Link>
-            <Link href="/collections?type=Pocket+Spring" className="hover:text-[#0682E4] transition-colors relative group text-[#0682E4] font-bold flex items-center gap-1 bg-[#0682E4]/10 px-3 py-1.5 rounded-full border border-[#0682E4]/30">
-              Pocket Spring
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0682E4] group-hover:w-full transition-all duration-300"></span>
             </Link>
             <Link href="/faq" className="hover:text-[#6CB50E] transition-colors relative group">
@@ -190,7 +183,7 @@ export function Navbar() {
                               <Image src={prod.image} alt={prod.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-300" />
                             </div>
                             <div>
-                              <h4 className="text-sm font-extrabold text-[#0B1A2A] group-hover:text-[#0682E4] transition-colors line-clamp-1">{prod.title}</h4>
+                              <h4 className="text-sm font-extrabold text-[#0B1A2A] group-hover:text-[#0682E4] transition-colors line-clamp-1"><ModelName name={prod.title} /></h4>
                               <p className="text-xs font-semibold text-[#7cb93e] mt-0.5 line-clamp-1">{prod.subtitle}</p>
                               <div className="flex items-center gap-2 mt-1 text-[11px] text-gray-500 font-medium">
                                 <span className="bg-gray-100 px-2 py-0.5 rounded-md font-mono">{prod.thickness}</span>
@@ -246,14 +239,6 @@ export function Navbar() {
                 <Link href="/" className="px-6 py-4 hover:bg-gray-50 hover:text-[#0682E4] transition-colors" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
                 <Link href="/about" className="px-6 py-4 hover:bg-gray-50 hover:text-[#6CB50E] transition-colors" onClick={() => setIsMobileMenuOpen(false)}>About</Link>
                 <Link href="/collections" className="px-6 py-4 hover:bg-gray-50 hover:text-[#0682E4] transition-colors" onClick={() => setIsMobileMenuOpen(false)}>Products</Link>
-                <Link href="/collections?type=Luxury+HR+Series" className="px-6 py-3 bg-[#6CB50E]/10 text-[#6CB50E] font-bold mx-6 my-1 rounded-xl hover:bg-[#6CB50E]/20 transition-colors flex items-center justify-between border border-[#6CB50E]/30" onClick={() => setIsMobileMenuOpen(false)}>
-                  <span>Luxury HR Series</span>
-                  <span className="text-[10px] bg-[#6CB50E] text-white font-bold px-2 py-0.5 rounded">Flagship</span>
-                </Link>
-                <Link href="/collections?type=Pocket+Spring" className="px-6 py-3 bg-[#0682E4]/10 text-[#0682E4] font-bold mx-6 my-1 rounded-xl hover:bg-[#0682E4]/20 transition-colors flex items-center justify-between border border-[#0682E4]/30" onClick={() => setIsMobileMenuOpen(false)}>
-                  <span>Pocket Spring</span>
-                  <span className="text-[10px] bg-[#0682E4] text-white font-bold px-2 py-0.5 rounded">80kg+ Support</span>
-                </Link>
                 <Link href="/faq" className="px-6 py-4 hover:bg-gray-50 hover:text-[#6CB50E] transition-colors" onClick={() => setIsMobileMenuOpen(false)}>FAQ</Link>
                 <Link href="/contact" className="px-6 py-4 hover:bg-gray-50 hover:text-[#6CB50E] transition-colors" onClick={() => setIsMobileMenuOpen(false)}>Contact Us</Link>
                 <Link 

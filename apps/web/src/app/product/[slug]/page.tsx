@@ -1,3 +1,4 @@
+import { ModelName } from '@/components/ui/ModelName';
 import { featured, modelFor } from '@/lib/storefront';
 import { notFound } from 'next/navigation';
 import { connectDB } from '@/lib/db';
@@ -208,7 +209,7 @@ export default async function ProductPage({ params }: PageProps) {
           <span>/</span>
           <a href="/collections" className="hover:text-[#7cb93e] transition-colors">Mattresses</a>
           <span>/</span>
-          <span className="text-[#0B1A2A] font-semibold">{display.displayName}</span>
+          <span className="text-[#0B1A2A] font-semibold"><ModelName name={display.displayName} /></span>
         </div>
 
         {/* Main Product Display: 2 Columns */}
@@ -228,7 +229,7 @@ export default async function ProductPage({ params }: PageProps) {
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                 <Image src={p.images[0] || p.image} alt={p.title} fill sizes="(min-width:1024px) 24vw, (min-width:640px) 48vw, 94vw" className="object-cover transition-transform group-hover:scale-105" />
               </div>
-              <h3 className="mt-4 text-xl font-heading font-bold">{p.title}</h3>
+              <h3 className="mt-4 text-xl font-heading font-bold"><ModelName name={p.title} /></h3>
               <p className="mt-1 text-sm text-slate-600">{p.feel}</p>
             </Link>)}
         </div>

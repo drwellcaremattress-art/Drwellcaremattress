@@ -1,5 +1,6 @@
 "use client";
 
+import { ModelName } from '@/components/ui/ModelName';
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from '@/components/ui/button';
@@ -247,7 +248,7 @@ export function ProductInfo({
             <span className="text-slate-300">·</span> {selectedThickness}
           </div>
           <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-semibold tracking-tight">
-            {product.displayName || product.title}
+            <ModelName name={product.displayName || product.title} />
           </h1>
           <p className="mt-2 text-base text-slate-600">{product.displayFeel || activeVariant?.subtitle || product.subtitle}</p>
           <div className="mt-5 flex flex-wrap items-baseline gap-3">

@@ -1,5 +1,6 @@
 "use client";
 
+import { ModelName } from '@/components/ui/ModelName';
 import { useState, useEffect } from 'react';
 import { useCartStore } from '@/store/cartStore';
 import { X, Minus, Plus, ShoppingBag, ShieldCheck, Truck, Lock, CheckCircle2 } from 'lucide-react';
@@ -93,7 +94,7 @@ export function CartDrawer() {
                 <div className="flex flex-col justify-between flex-grow">
                   <div>
                     <div className="flex justify-between items-start">
-                      <h3 className="font-heading font-semibold text-ink line-clamp-1">{item.name}</h3>
+                      <h3 className="font-heading font-semibold text-ink line-clamp-1"><ModelName name={item.name.replace(/^Mona Lite\b/i, 'Mona Softy')} /></h3>
                       <button onClick={() => removeItem(item.id)} className="text-ink-muted hover:text-error-red">
                         <X className="h-4 w-4" />
                       </button>

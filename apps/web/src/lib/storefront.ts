@@ -1,7 +1,7 @@
 export const range = [
-  {key:'mona-lite', title:'Mona Softy', feel:'Soft foam over a high-resilience foam base', group:'Luxury HR Series', layers:['Breathable knitted cover','Super soft foam','High-resilience foam base']},
-  {key:'ecolatex', title:'Eco Latex', feel:'Natural latex with a springy feel', group:'Luxury HR Series', layers:['Natural latex','Super soft foam','High-resilience foam base']},
-  {key:'memory-dump', title:'Memory Dump', feel:'Memory foam that follows your shape', group:'Luxury HR Series', layers:['Memory foam','Super soft foam','High-resilience foam base']},
+  {key:'mona-lite', title:'Mona Softy', feel:'Soft foam over a high-resilience foam base', group:'Foam', layers:['Breathable knitted cover','Super soft foam','High-resilience foam base']},
+  {key:'ecolatex', title:'Eco Latex', feel:'Natural latex with a springy feel', group:'Foam', layers:['Natural latex','Super soft foam','High-resilience foam base']},
+  {key:'memory-dump', title:'Memory Dump', feel:'Memory foam that follows your shape', group:'Foam', layers:['Memory foam','Super soft foam','High-resilience foam base']},
   {key:'luxoria', title:'Luxoria', feel:'Pocket springs with a cushioned foam top', group:'Pocket Spring', layers:['Premium quilted cover','Super soft foam','Cotton felt','Individually pocketed springs with a foam border','Cotton felt and quilted base']},
   {key:'luxoria-latex', title:'Luxoria Latex', feel:'Pocket springs with a natural latex top', group:'Pocket Spring', layers:['Premium quilted cover','Natural latex','Cotton felt','Individually pocketed springs with a foam border','Cotton felt and quilted base']}
 ];

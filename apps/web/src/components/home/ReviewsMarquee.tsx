@@ -179,9 +179,6 @@ export function ReviewsMarquee() {
                   <p className="text-[10px] text-slate-400">{rev.location}</p>
                 </div>
 
-                <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
-                  {rev.model}
-                </span>
               </div>
             </div>
           ))}
