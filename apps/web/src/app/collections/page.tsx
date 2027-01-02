@@ -37,7 +37,7 @@ export default function CollectionsPage() {
             fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover object-center"
             priority
-            quality={100}
+            quality={82}
           />
           {/* Deep dark gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#0B1A2A]/90 via-[#0B1A2A]/50 to-transparent"></div>
@@ -47,17 +47,13 @@ export default function CollectionsPage() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-2xl">
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
+              initial={false}
               className="font-heading text-5xl lg:text-7xl font-bold text-white mb-4"
             >
               Our Mattresses
             </motion.h1>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
+              initial={false}
               className="text-white/80 text-lg lg:text-xl font-medium"
             >
               Engineered for perfect support. Designed for perfect sleep. Explore our premium collection below.
@@ -67,9 +63,7 @@ export default function CollectionsPage() {
 
         {/* Floating Glassmorphism Feature Icons */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
+          initial={false}
           className="absolute bottom-8 right-0 left-0 container mx-auto px-4 z-20 flex gap-4 lg:gap-8 overflow-x-auto hide-scrollbar"
         >
           <div className="flex items-center gap-3 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl px-5 py-3 shadow-xl min-w-max hover:bg-white/20 transition-colors">
