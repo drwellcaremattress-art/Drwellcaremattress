@@ -344,11 +344,10 @@ function ProductListingContent({
       cards.sort((a, b) => (a.priceValue - b.priceValue) * (sortBy === 'Price: Low to High' ? 1 : -1));
     }
     return (
-      <section className="mx-auto max-w-7xl px-4 sm:px-7 pt-4 pb-14 text-[#0B1A2A]" aria-labelledby="collection-title">
+      <section className="mx-auto max-w-[1450px] px-5 sm:px-8 lg:px-14 pt-10 sm:pt-16 pb-14 text-[#0B1A2A]" aria-labelledby="collection-title">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold tracking-[.18em] uppercase text-[#19735b] mb-2">Factory direct · Chennai</p>
-            <h2 id="collection-title" className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">Our mattresses</h2>
+            <h2 id="collection-title" className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">Shop by comfort</h2>
           </div>
           <select aria-label="Sort mattresses" className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold"
             value={sortBy} onChange={e => setSortBy(e.target.value)}>
@@ -358,12 +357,12 @@ function ProductListingContent({
           </select>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {cards.map((product, index) => (
-            <article key={product.slug} className="group flex min-w-0 flex-col rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
-              <div className="relative aspect-[4/3] bg-slate-50 overflow-hidden">
+          {cards.map((product) => (
+            <article key={product.slug} className="group flex min-w-0 flex-col bg-white">
+              <div className="relative aspect-[4/3] rounded-2xl bg-slate-50 overflow-hidden">
                 <Link href={`/product/${product.slug}`} className="absolute inset-0">
-                  <Image src={product.image} alt={product.title} fill loading={index < 3 ? 'eager' : 'lazy'}
-                    sizes="(min-width: 1280px) 396px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 96vw"
+                  <Image src={product.image} alt={product.title} fill loading="eager"
+                    sizes="(min-width: 1450px) 430px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 96vw"
                     className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                 </Link>
                 <button type="button" aria-label={`Save ${product.title}`} aria-pressed={wishlist.includes(product.slug)}
@@ -371,7 +370,7 @@ function ProductListingContent({
                   <Heart size={19} className={wishlist.includes(product.slug) ? 'fill-red-500 text-red-500' : ''} />
                 </button>
               </div>
-              <div className="flex flex-1 flex-col p-5">
+              <div className="flex flex-1 flex-col px-1 pt-5 pb-4">
                 <h3 className="font-heading text-2xl font-black">{product.title}</h3>
                 <p className="mt-1 mb-4 text-sm leading-6 text-slate-600">{product.feel}</p>
                 <div className="mt-auto border-t border-slate-100 pt-4 flex flex-wrap justify-between gap-2 text-sm font-semibold">
@@ -383,14 +382,14 @@ function ProductListingContent({
                   <span className="text-base sm:text-2xl font-black text-[#0B1A2A] leading-tight block">{product.price}</span>
                   {product.originalPrice > product.priceValue && <del className="text-xs text-slate-500">₹{Number(product.originalPrice).toLocaleString('en-IN')}</del>}
                 </div>
-                <Link href={`/product/${product.slug}`} className="flex items-center justify-center gap-2 rounded-xl bg-[#0566aa] py-3 text-white font-bold hover:bg-[#09466f]">
+                <Link href={`/product/${product.slug}`} className="flex items-center justify-center gap-2 rounded-full bg-[#123449] py-3 text-white font-bold hover:bg-[#09466f]">
                   View details <ArrowRight size={17} />
                 </Link>
               </div>
             </article>
           ))}
-          <aside className="flex flex-col justify-center rounded-3xl bg-[#0b2942] text-white p-7 sm:p-9">
-            <p className="text-xs uppercase tracking-[.2em] font-bold text-emerald-200">Buying guide</p>
+          <aside className="flex flex-col justify-center rounded-2xl bg-[#eef4f2] text-[#123449] p-7 sm:p-9">
+            <p className="text-xs uppercase tracking-[.2em] font-bold text-[#23635d]">Buying guide</p>
             <h3 className="font-heading text-3xl font-bold mt-3 mb-6">Before you choose</h3>
             {[
               ['How do I measure my bed?', 'Measure the inner length and width of the cot in inches. Use the smaller reading if the two ends differ.'],
@@ -398,9 +397,9 @@ function ProductListingContent({
               ['Which Luxoria should I choose?', 'Both have pocket springs. Choose Luxoria for a cushioned foam top or Luxoria Latex for a more responsive surface.'],
               ['What will my size cost?', 'Open View details and select your mattress dimensions and thickness to see the price.']
             ].map(([q, answer]) => (
-              <details key={q} className="border-t border-white/20 py-4">
+              <details key={q} className="border-t border-[#c9d8d5] py-4">
                 <summary className="cursor-pointer font-semibold">{q}</summary>
-                <p className="mt-3 text-sm leading-6 text-slate-200">{answer}</p>
+                <p className="mt-3 text-sm leading-6 text-slate-600">{answer}</p>
               </details>
             ))}
           </aside>
