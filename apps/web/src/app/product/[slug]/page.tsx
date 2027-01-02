@@ -199,12 +199,12 @@ export default async function ProductPage({ params }: PageProps) {
   const model = modelFor(product.slug);
   const display = { ...product, displayName: model?.title || product.title, displayFeel: model?.feel };
   return (
-    <div className="min-h-screen bg-white pt-[104px] sm:pt-28 pb-24">
+    <div className="min-h-screen bg-white pt-[78px] sm:pt-28 pb-16 sm:pb-24">
 
       {/* Top Section: Breadcrumb + Gallery + Product Info */}
       <div className="max-w-[1600px] mx-auto px-4 sm:px-7 lg:px-10">
         {/* Breadcrumbs */}
-        <div className="flex flex-wrap items-center gap-2 text-sm sm:text-base text-[#475569] mb-6 font-semibold">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-[#475569] mb-3 sm:mb-6 font-medium">
           <a href="/" className="hover:text-[#7cb93e] transition-colors">Home</a>
           <span>/</span>
           <a href="/collections" className="hover:text-[#7cb93e] transition-colors">Mattresses</a>
@@ -218,19 +218,19 @@ export default async function ProductPage({ params }: PageProps) {
 
 
 
-      <section className="max-w-[1450px] mx-auto px-5 lg:px-12 pt-14 mt-14 border-t border-slate-200">
+      <section className="max-w-[1450px] mx-auto px-3 sm:px-5 lg:px-12 pt-8 mt-8 sm:pt-14 sm:mt-14 border-t border-slate-200">
         <div className="flex justify-between items-center flex-wrap gap-3 mb-8">
-          <h2 className="font-heading font-black tracking-tight text-3xl sm:text-4xl text-[#123449]">Explore more mattresses</h2>
+          <h2 className="font-heading font-bold tracking-tight text-[22px] sm:text-3xl text-[#123449]">Explore more mattresses</h2>
           <Link href="/collections" className="underline underline-offset-4">View collection</Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {featured(mergedCatalog).filter(p => p.title !== display.displayName).slice(0,4).map(p =>
             <Link key={p.slug} href={`/product/${p.slug}`} className="group text-[#123449]">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                 <Image src={p.images[0] || p.image} alt={p.title} fill sizes="(min-width:1024px) 24vw, (min-width:640px) 48vw, 94vw" className="object-cover transition-transform group-hover:scale-105" />
               </div>
-              <h3 className="mt-4 text-2xl font-heading font-extrabold"><ModelName name={p.title} /></h3>
-              <p className="mt-1 text-base font-medium text-slate-700">{p.feel}</p>
+              <h3 className="mt-2 sm:mt-4 text-base sm:text-xl font-heading font-bold"><ModelName name={p.title} /></h3>
+              <p className="mt-1 text-xs sm:text-base font-medium text-slate-700">{p.feel}</p>
             </Link>)}
         </div>
       </section>

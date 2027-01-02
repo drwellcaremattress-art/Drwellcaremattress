@@ -120,15 +120,15 @@ export function ProductDetails({ product, activeVariant }: { product?: any; acti
     const embed = video && getYouTubeEmbedUrl(video);
     const photo = activeVariant?.layersImage || product.layersImage || activeVariant?.images?.[0] || product.images?.[0];
     return (
-      <div className="space-y-14 text-[#123449]">
-        <section id="materials" className="scroll-mt-32 grid items-center gap-8 md:grid-cols-2 rounded-3xl bg-[#f5f2ea] p-5 sm:p-10">
+      <div className="space-y-8 sm:space-y-14 text-[#123449]">
+        <section id="materials" className="scroll-mt-24 sm:scroll-mt-32 grid items-center gap-4 sm:gap-8 md:grid-cols-2 rounded-xl sm:rounded-3xl bg-[#f5f2ea] p-4 sm:p-10">
           <div>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight">Inside {model.title}</h2>
-            <p className="mt-3 text-lg font-medium text-slate-700">From the sleep surface to the base</p>
-            <ol className="mt-6 divide-y divide-[#123449]/15">
+            <p className="mt-2 text-sm sm:text-base font-medium text-slate-700">From the sleep surface to the base</p>
+            <ol className="mt-3 sm:mt-6 divide-y divide-[#123449]/15">
               {model.layers.map((layer,index) => (
-                <li key={layer} className="flex items-center gap-4 py-4 text-lg sm:text-xl font-bold">
-                  <span className="text-base text-[#23635d] font-bold">0{index+1}</span>{layer}
+                <li key={layer} className="flex items-center gap-3 py-2.5 sm:py-4 text-sm sm:text-lg font-semibold">
+                  <span className="text-sm text-[#23635d] font-semibold">0{index+1}</span>{layer}
                 </li>
               ))}
             </ol>
@@ -137,16 +137,16 @@ export function ProductDetails({ product, activeVariant }: { product?: any; acti
             <Image src={photo} alt={model.title} fill className="object-contain" sizes="(min-width:768px) 44vw, 90vw" />
           </div>}
         </section>
-        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-6 px-3">
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 px-1 sm:px-3">
           {[
             ['Thickness',activeVariant?.thickness || product.thickness],
             ['Firmness',product.firmness],
             ['Warranty',(activeVariant?.warranty || product.warranty) + ' years'],
             ['Delivery','Doorstep delivery']
-          ].map(([label,value]) => <div key={label}><dt className="text-base font-semibold text-slate-600">{label}</dt><dd className="mt-1 text-lg sm:text-xl font-extrabold">{value}</dd></div>)}
+          ].map(([label,value]) => <div key={label}><dt className="text-xs sm:text-sm font-medium text-slate-600">{label}</dt><dd className="mt-1 text-sm sm:text-lg font-semibold">{value}</dd></div>)}
         </dl>
         {video && <section className="mx-auto max-w-4xl">
-          <h2 className="mb-6 text-2xl sm:text-3xl font-heading font-bold">A closer look at {model.title}</h2>
+          <h2 className="mb-3 sm:mb-6 text-xl sm:text-3xl font-heading font-bold">A closer look at {model.title}</h2>
           {embed ? <iframe src={embed} title={model.title} allowFullScreen className="aspect-video w-full rounded-2xl" />
             : <video src={video} controls playsInline preload="metadata" className="aspect-video w-full rounded-2xl bg-black" />}
         </section>}

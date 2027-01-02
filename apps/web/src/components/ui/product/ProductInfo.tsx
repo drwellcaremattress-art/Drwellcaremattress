@@ -485,17 +485,17 @@ export function ProductInfo({
         </div>
 
         {/* Actions */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
+        <div className="sticky bottom-0 z-30 -mx-4 px-4 py-3 bg-white border-t border-slate-200 grid grid-cols-2 gap-2 mt-1 lg:static lg:mx-0 lg:px-0 lg:py-0 lg:border-0">
           <Button
             size="lg"
-            className="w-full bg-white border border-[#123449] hover:bg-slate-100 text-[#123449] h-12 rounded-lg font-semibold text-base"
+            className="w-full bg-white border border-[#123449] hover:bg-slate-100 text-[#123449] h-12 px-3 rounded-lg font-semibold text-sm sm:text-base"
             onClick={handleAddToCart}
           >
-            Add to Cart — ₹{displayPrice.toLocaleString('en-IN')}
+            Add to Cart <span className="hidden 2xl:inline">— ₹{displayPrice.toLocaleString('en-IN')}</span>
           </Button>
           <Button
             size="lg"
-            className="w-full bg-[#0b466c] hover:bg-[#123449] text-white h-12 rounded-lg font-semibold text-base shadow-lg"
+            className="w-full bg-[#0b466c] hover:bg-[#123449] text-white h-12 px-3 rounded-lg font-semibold text-sm sm:text-base shadow-lg"
             onClick={() => {
               handleAddToCart();
               if (!session) {

@@ -338,61 +338,61 @@ function ProductListingContent({
       cards.sort((a, b) => (a.priceValue - b.priceValue) * (sortBy === 'Price: Low to High' ? 1 : -1));
     }
     return (
-      <section className="mx-auto max-w-[1450px] px-5 sm:px-8 lg:px-14 pt-10 sm:pt-16 pb-14 text-[#0B1A2A]" aria-labelledby="collection-title">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <section className="mx-auto max-w-[1450px] px-3 sm:px-8 lg:px-14 pt-6 sm:pt-16 pb-8 sm:pb-14 text-[#0B1A2A]" aria-labelledby="collection-title">
+        <div className="mb-4 sm:mb-7 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           <div>
-            <h2 id="collection-title" className="font-heading text-3xl sm:text-4xl font-bold tracking-tight">{query ? 'Results for “' + query + '”' : group || 'Shop by comfort'}</h2>
+            <h2 id="collection-title" className="font-heading text-[20px] sm:text-4xl font-bold tracking-tight">{query ? 'Results for “' + query + '”' : group || 'Shop mattresses'}</h2>
           </div>
-          <select aria-label="Sort mattresses" className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-base font-bold"
+          <select aria-label="Sort mattresses" className="max-w-[122px] sm:max-w-none rounded-lg border border-slate-200 bg-white px-2 py-2 sm:px-4 sm:py-3 text-sm sm:text-base font-semibold"
             value={sortBy} onChange={e => setSortBy(e.target.value)}>
             <option value="Best Selling">Featured</option>
             <option>Price: Low to High</option>
             <option>Price: High to Low</option>
           </select>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {!cards.length && <p className="py-8">No matches. <Link href="/collections" className="underline">See all mattresses</Link></p>}
           {cards.map((product) => (
-            <article key={product.slug} className="group flex min-w-0 flex-col bg-white">
-              <div className="relative aspect-[4/3] rounded-2xl bg-slate-50 overflow-hidden">
+            <article key={product.slug} className="group flex min-w-0 flex-col bg-white border border-slate-200 rounded-xl overflow-hidden sm:border-0 sm:rounded-none">
+              <div className="relative aspect-[4/3] rounded-none sm:rounded-2xl bg-slate-50 overflow-hidden">
                 <Link href={`/product/${product.slug}`} className="absolute inset-0">
                   <Image src={product.image} alt={product.title} fill loading="eager"
-                    sizes="(min-width: 1450px) 430px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 96vw"
+                    sizes="(min-width: 1450px) 430px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 46vw"
                     className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                 </Link>
                 <button type="button" aria-label={`Save ${product.title}`} aria-pressed={wishlist.includes(product.slug)}
-                  onClick={e => toggleWishlist(product, e)} className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white shadow-sm">
-                  <Heart size={19} className={wishlist.includes(product.slug) ? 'fill-red-500 text-red-500' : ''} />
+                  onClick={e => toggleWishlist(product, e)} className="absolute right-2 top-2 sm:right-4 sm:top-4 grid h-8 w-8 sm:h-11 sm:w-11 place-items-center rounded-full bg-white shadow-sm">
+                  <Heart size={16} className={wishlist.includes(product.slug) ? 'fill-red-500 text-red-500' : ''} />
                 </button>
               </div>
-              <div className="flex flex-1 flex-col px-1 pt-5 pb-4">
-                <h3 className="font-heading text-xl sm:text-2xl lg:text-[26px] font-bold tracking-tight"><ModelName name={product.title} /></h3>
-                <p className="mt-2 mb-4 text-lg font-semibold leading-snug text-slate-700">{product.feel}</p>
-                <div className="mt-auto border-t border-slate-100 pt-4 flex flex-wrap justify-between gap-2 text-base font-bold">
+              <div className="flex flex-1 flex-col p-2.5 sm:px-1 sm:pt-5 sm:pb-4">
+                <h3 className="font-heading text-[16px] leading-tight sm:text-2xl lg:text-[26px] font-bold tracking-tight"><ModelName name={product.title} /></h3>
+                <p className="mt-1.5 mb-2 sm:mb-4 text-[12px] sm:text-base font-medium leading-snug text-slate-700 line-clamp-2 sm:line-clamp-none">{product.feel}</p>
+                <div className="mt-auto border-t border-slate-100 pt-2 sm:pt-4 flex flex-col sm:flex-row sm:flex-wrap justify-between gap-1 sm:gap-2 text-[11px] sm:text-sm font-semibold">
                   <span>{formatThicknessDisplay(product.thickness)} thick</span>
                   <span className="inline-flex items-center gap-1"><ShieldCheck size={16} className="text-emerald-700" />{product.warranty} yr warranty</span>
                 </div>
-                <div className="flex items-baseline flex-wrap gap-2 my-4">
-                  <span className="text-sm font-bold text-slate-600">From</span>
-                  <span className="text-2xl font-bold text-[#0B1A2A] tracking-tight leading-tight block">{product.price}</span>
-                  {product.originalPrice > product.priceValue && <del className="text-base font-semibold text-slate-500">₹{Number(product.originalPrice).toLocaleString('en-IN')}</del>}
+                <div className="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5 my-2.5 sm:my-4">
+                  <span className="text-[11px] sm:text-sm font-medium text-slate-600">From</span>
+                  <span className="text-lg sm:text-2xl font-bold text-[#0B1A2A] tracking-tight leading-tight block">{product.price}</span>
+                  {product.originalPrice > product.priceValue && <del className="text-xs sm:text-base font-medium text-slate-500">₹{Number(product.originalPrice).toLocaleString('en-IN')}</del>}
                 </div>
-                <Link href={`/product/${product.slug}`} className="flex items-center justify-center gap-2 rounded-2xl bg-[#123449] py-4 text-white text-lg font-extrabold hover:bg-[#09466f]">
+                <Link href={`/product/${product.slug}`} className="flex items-center justify-center gap-1.5 rounded-lg bg-[#123449] py-2.5 sm:py-3.5 text-white text-[13px] sm:text-base font-semibold hover:bg-[#09466f]">
                   View details <ArrowRight size={17} />
                 </Link>
               </div>
             </article>
           ))}
-          <aside className="flex flex-col justify-center rounded-2xl bg-[#eef4f2] text-[#123449] p-7 sm:p-9">
+          <aside className="col-span-2 lg:col-span-1 flex flex-col justify-center rounded-xl bg-[#eef4f2] text-[#123449] p-4 sm:p-7 lg:p-9">
             <p className="text-xs uppercase tracking-[.2em] font-bold text-[#23635d]">Buying guide</p>
-            <h3 className="font-heading text-2xl font-bold mt-3 mb-5">Before you choose</h3>
+            <h3 className="font-heading text-xl sm:text-2xl font-bold mt-2 mb-3">Before you choose</h3>
             {[
               ['How do I measure my bed?', 'Measure the inner length and width of the cot in inches. Use the smaller reading if the two ends differ.'],
               ['Foam or latex?', 'Memory foam gently cradles you. Latex springs back more quickly when you change position.'],
               ['Which Luxoria should I choose?', 'Both have pocket springs. Choose Luxoria for a cushioned foam top or Luxoria Latex for a more responsive surface.'],
               ['What will my size cost?', 'Open View details and select your mattress dimensions and thickness to see the price.']
             ].map(([q, answer]) => (
-              <details key={q} className="border-t border-[#c9d8d5] py-4">
+              <details key={q} className="border-t border-[#c9d8d5] py-3">
                 <summary className="cursor-pointer font-semibold">{q}</summary>
                 <p className="mt-3 text-sm leading-6 text-slate-600">{answer}</p>
               </details>
@@ -592,7 +592,7 @@ function ProductListingContent({
                                     ₹{Number(product.originalPrice).toLocaleString('en-IN')}
                                   </span>
                                 )}
-                                <span className="text-2xl font-bold text-[#0B1A2A] tracking-tight leading-tight block">
+                                <span className="text-lg sm:text-2xl font-bold text-[#0B1A2A] tracking-tight leading-tight block">
                                   {product.price}
                                 </span>
                               </div>

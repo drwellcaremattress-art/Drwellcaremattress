@@ -45,15 +45,12 @@ export function Navbar() {
   return (
     <header className="absolute w-full z-50 top-0 left-0 right-0">
       {/* Main Nav (Flush top, rounded bottom) */}
-      <div className="mx-auto w-[98%] max-w-[1600px]">
-        <div className="bg-white/90 backdrop-blur-md rounded-b-[24px] shadow-sm h-[80px] px-6 lg:px-10 flex items-center justify-between border-b border-x border-gray-100">
-          <div className="flex items-center gap-4">
-            <Menu
-              className="h-5 w-5 lg:hidden text-[#0682E4] cursor-pointer"
-              onClick={() => setIsMobileMenuOpen(true)}
-            />
+      <div className="mx-auto w-full sm:w-[98%] max-w-[1600px]">
+        <div className="bg-white/90 backdrop-blur-md rounded-b-none sm:rounded-b-[24px] shadow-sm h-[64px] sm:h-[80px] px-3 sm:px-6 lg:px-10 flex items-center justify-between border-b border-x border-gray-100">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-4">
+            <button type="button" aria-label="Open menu" className="lg:hidden h-10 w-10 shrink-0 grid place-items-center rounded-lg text-[#123449] hover:bg-slate-100" onClick={() => setIsMobileMenuOpen(true)}><Menu className="h-5 w-5" /></button>
             <Link href="/" className="flex items-center justify-center">
-              <Image src="/images/logo.png" alt="Dr Well Care Logo" width={200} height={65} className="h-14 sm:h-[58px] w-auto object-contain hover:scale-105 transition-transform" priority />
+              <Image src="/images/logo.png" alt="Dr Well Care Logo" width={200} height={65} className="h-12 w-[100px] sm:h-[58px] sm:w-auto object-contain hover:scale-105 transition-transform" priority />
             </Link>
           </div>
 
@@ -80,7 +77,7 @@ export function Navbar() {
             </Link>
           </nav>
 
-          <div className="flex items-center justify-end gap-2 text-[#0B1A2A]">
+          <div className="flex items-center justify-end gap-0 sm:gap-2 shrink-0 text-[#0B1A2A]">
             {isDealer && (
               <Link
                 href="/account?tab=dealer"
@@ -116,14 +113,14 @@ export function Navbar() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="absolute top-full left-0 right-0 mt-2 mx-auto w-[98%] max-w-[1600px] bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 sm:p-6 z-50"
+              className="absolute top-full left-0 right-0 mt-2 mx-auto w-full sm:w-[98%] max-w-[1600px] bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 sm:p-6 z-50"
             >
-              <form onSubmit={handleSearch} className="flex gap-4 items-center">
-                <div className="relative flex-grow">
+              <form onSubmit={handleSearch} className="flex gap-2 sm:gap-4 items-center">
+                <div className="relative flex-grow min-w-0">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input
                     type="text"
-                    placeholder="Search mattresses (e.g. Orthopaedic, Memory Foam, Latex, 8 Inch, King Size)..."
+                    placeholder="Search mattresses"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full pl-12 pr-10 py-3.5 bg-gray-50 border border-gray-200 focus:border-[#0682E4] focus:bg-white rounded-xl outline-none transition-all text-sm font-semibold text-[#0B1A2A]"
@@ -139,7 +136,7 @@ export function Navbar() {
                     </button>
                   )}
                 </div>
-                <Button type="submit" className="bg-[#0682E4] hover:bg-[#0682E4]/90 text-white rounded-xl px-8 py-6 font-bold shadow-md shrink-0">
+                <Button type="submit" className="bg-[#0682E4] hover:bg-[#0682E4]/90 text-white rounded-xl px-3 sm:px-8 py-4 sm:py-6 font-semibold shadow-md shrink-0">
                   Search
                 </Button>
               </form>

@@ -8,7 +8,7 @@ export function FloatingContactButtons() {
   if (pathname === '/login') return null;
 
   return (
-    <nav aria-label="Contact Dr. Well Care" className="fixed z-40 right-3 sm:right-5 bottom-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center gap-2">
+    <nav aria-label="Contact Dr. Well Care" className={`fixed z-40 right-3 sm:right-5 flex items-center gap-2 ${pathname?.startsWith('/product/') ? 'bottom-[5.5rem] lg:bottom-3' : 'bottom-[max(0.75rem,env(safe-area-inset-bottom))]'}`}>
       <a href="https://wa.me/919962705879?text=Hi%20Dr%20Well%20Care%2C%20I%20have%20an%20inquiry%20about%20your%20mattresses."
         target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp"
         className="grid place-items-center rounded-full w-11 h-11 bg-[#08774e] hover:bg-[#055d3c] text-white shadow-md">
@@ -17,7 +17,7 @@ export function FloatingContactButtons() {
           <path d="M15.556 14.398c-.267-.134-1.583-.78-1.828-.87-.245-.089-.423-.134-.601.134-.178.267-.69.87-.846 1.047-.156.178-.312.201-.579.067-.267-.134-1.127-.416-2.147-1.326-.794-.708-1.33-1.582-1.486-1.85-.156-.267-.017-.411.117-.544.121-.12.267-.312.401-.468.134-.156.178-.267.267-.446.089-.178.045-.335-.022-.468-.067-.134-.601-1.448-.824-1.984-.217-.521-.437-.45-.601-.458l-.512-.009c-.178 0-.468.067-.713.335-.245.267-.936.914-.936 2.229 0 1.315.958 2.585 1.091 2.763.134.178 1.886 2.88 4.57 4.037.639.276 1.138.441 1.528.565.642.204 1.226.175 1.688.106.514-.077 1.583-.646 1.806-1.27.223-.624.223-1.159.156-1.27-.067-.111-.245-.178-.512-.312z" fill="currentColor" />
         </svg>
       </a>
-      <a href="tel:9342922044" aria-label="Call Dr. Well Care" title="Call" className="grid place-items-center w-11 h-11 rounded-full bg-[#123449] text-white shadow-md">
+      <a href="tel:9342922044" aria-label="Call Dr. Well Care" title="Call" className="hidden sm:grid place-items-center w-11 h-11 rounded-full bg-[#123449] text-white shadow-md">
         <Phone size={19} aria-hidden="true" />
       </a>
     </nav>

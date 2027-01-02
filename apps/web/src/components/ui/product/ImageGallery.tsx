@@ -85,7 +85,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
   const currentImage = images[activeIndex] || '/images/layers.png';
 
   return (
-    <div className="flex flex-col gap-4 select-none">
+    <div className="flex flex-col gap-2.5 sm:gap-4 select-none">
       {/* ── Main Display Area ── */}
       <div
         className="relative w-full aspect-[4/3] bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 flex items-center justify-center transition-all"
@@ -201,7 +201,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
                   e.stopPropagation();
                   setViewMode('video');
                 }}
-                className="absolute bottom-4 right-4 bg-slate-900/85 hover:bg-slate-900 text-white backdrop-blur-md px-4 py-3 rounded-xl text-sm sm:text-base font-extrabold flex items-center gap-2 shadow-lg transition-all hover:scale-105 active:scale-95 border border-white/10 group cursor-pointer z-20"
+                className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 bg-slate-900/85 hover:bg-slate-900 text-white backdrop-blur-md px-3 py-2 sm:px-4 sm:py-3 rounded-lg text-xs sm:text-base font-semibold flex items-center gap-2 shadow-lg transition-all hover:scale-105 active:scale-95 border border-white/10 group cursor-pointer z-20"
               >
                 <div className="w-5 h-5 rounded-full bg-[#7cb93e] flex items-center justify-center text-[#0B1A2A]">
                   <Play className="w-3 h-3 fill-current translate-x-0.5" />
@@ -214,7 +214,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
       </div>
 
       {/* ── Thumbnails Rail (Photos + Video) ── */}
-      <div className="flex gap-3 overflow-x-auto hide-scrollbar pb-2">
+      <div className="flex gap-2 sm:gap-3 overflow-x-auto hide-scrollbar pb-1.5">
         {images.map((img, idx) => (
           <button
             key={idx}
@@ -224,7 +224,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
               setViewMode('image');
 
             }}
-            className={`relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-all ${viewMode === 'image' && activeIndex === idx
+            className={`relative w-14 h-14 sm:w-24 sm:h-24 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-all ${viewMode === 'image' && activeIndex === idx
                 ? 'border-[#0682E4] ring-2 ring-[#0682E4]/20 opacity-100 shadow-md'
                 : 'border-transparent opacity-60 hover:opacity-100'
               } bg-gray-50`}
@@ -247,7 +247,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
               setViewMode('video');
 
             }}
-            className={`relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-all flex flex-col items-center justify-center bg-slate-900 text-white cursor-pointer ${viewMode === 'video'
+            className={`relative w-14 h-14 sm:w-24 sm:h-24 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-all flex flex-col items-center justify-center bg-slate-900 text-white cursor-pointer ${viewMode === 'video'
                 ? 'border-[#0682E4] ring-2 ring-[#0682E4]/40 opacity-100 shadow-md'
                 : 'border-slate-800 opacity-75 hover:opacity-100'
               }`}
@@ -255,7 +255,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
             <div className="w-8 h-8 rounded-full bg-[#0682E4] flex items-center justify-center mb-1 shadow-md group-hover:scale-110 transition-transform">
               <Play className="w-4 h-4 text-white fill-current translate-x-0.5" />
             </div>
-            <span className="text-sm font-extrabold tracking-wide uppercase text-slate-200">
+            <span className="text-[10px] sm:text-sm font-semibold tracking-wide uppercase text-slate-200">
               Video
             </span>
           </button>

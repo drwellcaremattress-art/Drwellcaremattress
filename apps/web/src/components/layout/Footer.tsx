@@ -27,7 +27,7 @@ export function Footer() {
   if (pathname === '/login') return null;
 
   return (
-    <footer className="bg-[#0e3b3e] text-white pt-10 lg:pt-12 pb-0 relative overflow-hidden font-body">
+    <footer className="bg-[#0e3b3e] text-white pt-6 sm:pt-10 lg:pt-12 pb-0 relative overflow-hidden font-body">
       {/* Background glow accents */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#7cb93e]/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 left-10 w-80 h-80 bg-[#0682E4]/5 rounded-full blur-[100px] pointer-events-none" />
@@ -35,19 +35,19 @@ export function Footer() {
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
         
         {/* Main 2-column top container */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 mb-6 sm:mb-8">
           
           {/* LEFT COLUMN: Logo Image, Tagline, & Creative Contact Buttons */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-4 sm:space-y-6">
             {/* Brand Logo & Tagline */}
             <div>
-              <Link href="/" className="inline-block bg-white/95 p-3 rounded-2xl shadow-lg border border-white/20 hover:scale-[1.02] transition-transform">
+              <Link href="/" className="inline-block bg-white/95 p-2 sm:p-3 rounded-xl shadow-sm border border-white/20 hover:scale-[1.02] transition-transform">
                 <Image 
                   src="/images/logo.png" 
                   alt="Dr Well Care Logo" 
                   width={240} 
                   height={75} 
-                  className="h-14 sm:h-16 w-auto object-contain"
+                  className="h-10 sm:h-16 w-auto object-contain"
                   priority 
                 />
               </Link>
@@ -97,15 +97,15 @@ export function Footer() {
           <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
             
             {/* Top Row: Shop & Support side-by-side with icons */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative z-10">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 relative z-10">
               
               {/* Shop Column */}
               <div className="relative pr-4">
-                <h3 className="font-heading font-extrabold text-xl text-white mb-3 flex items-center gap-2">
+                <h3 className="font-heading font-bold text-base sm:text-xl text-white mb-3 flex items-center gap-2">
                   <Layers className="w-5 h-5 text-[#0682E4]" />
                   Shop
                 </h3>
-                <ul className="space-y-2.5 text-[#a7c4c5] text-sm font-medium">
+                <ul className="space-y-2.5 text-[#a7c4c5] text-xs sm:text-sm font-medium">
                   {[
                     ['mona-lite','Mona Softy'], ['ecolatex-6','Eco Latex'], ['memory-dump-6','Memory Dump'],
                     ['luxoria','Luxoria'], ['luxoria-latex','Luxoria Latex']
@@ -154,11 +154,11 @@ export function Footer() {
 
               {/* Support Column */}
               <div className="relative pr-4">
-                <h3 className="font-heading font-extrabold text-xl text-white mb-3 flex items-center gap-2">
+                <h3 className="font-heading font-bold text-base sm:text-xl text-white mb-3 flex items-center gap-2">
                   <HelpCircle className="w-5 h-5 text-[#7cb93e]" />
                   Support
                 </h3>
-                <ul className="space-y-2.5 text-[#a7c4c5] text-sm font-medium">
+                <ul className="space-y-2.5 text-[#a7c4c5] text-xs sm:text-sm font-medium">
                   <li>
                     <Link href="/about" className="hover:text-white transition-colors flex items-center gap-2.5 group">
                       <div className="w-6 h-6 rounded-md bg-white/10 flex items-center justify-center text-[#a7c4c5] group-hover:bg-[#7cb93e] group-hover:text-white transition-colors">
@@ -204,7 +204,7 @@ export function Footer() {
             </div>
 
             {/* Bottom Row: 3 Compact Feature Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div className="hidden sm:grid sm:grid-cols-3 gap-3 pt-2">
               {/* Card 1: Woman sleeping */}
               <div className="relative h-24 sm:h-28 rounded-xl overflow-hidden border border-white/15 shadow-sm group">
                 <Image src="/images/footer_woman_sleep.png" 
