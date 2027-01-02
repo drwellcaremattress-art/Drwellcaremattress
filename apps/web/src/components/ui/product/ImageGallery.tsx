@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { Play, Video, ChevronLeft, ChevronRight, Maximize2, X, ZoomIn } from 'lucide-react';
+import { Play, Video, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface ImageGalleryProps {
@@ -59,113 +59,16 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
   const [activeIndex, setActiveIndex] = useState(0);
   const [viewMode, setViewMode] = useState<'image' | 'video'>('image');
 
-  // Interactive Magnifier Loupe Zoom States
-  const [isZoomed, setIsZoomed] = useState(false);
-  const [containerSize, setContainerSize] = useState({ w: 500, h: 375 });
-  const [lensSize, setLensSize] = useState(200);
-  const [lensPos, setLensPos] = useState({ x: 0, y: 0 });
-  const [zoomOffset, setZoomOffset] = useState({ x: 0, y: 0 });
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const zoomFactor = 2.8;
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     setActiveIndex(0);
     setViewMode('image');
-    setIsZoomed(false);
   }, [images]);
-
-  useEffect(() => {
-    if (!containerRef.current) return;
-    const updateSize = () => {
-      if (containerRef.current) {
-        const rect = containerRef.current.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          setContainerSize({ w: rect.width, h: rect.height });
-          setLensSize(Math.min(220, Math.max(160, Math.round(rect.width * 0.38))));
-        }
-      }
-    };
-    updateSize();
-    window.addEventListener('resize', updateSize);
-    return () => window.removeEventListener('resize', updateSize);
-  }, []);
 
   const videoInfo = getVideoEmbedInfo(videoUrl);
   const hasVideo = Boolean(videoInfo.type && videoInfo.embedUrl);
-
-  const updateZoom = (clientX: number, clientY: number) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const w = rect.width;
-    const h = rect.height;
-    if (w <= 0 || h <= 0) return;
-
-    if (containerSize.w !== w || containerSize.h !== h) {
-      setContainerSize({ w, h });
-    }
-
-    const currentLensSize = Math.min(220, Math.max(160, Math.round(w * 0.38)));
-    setLensSize(currentLensSize);
-
-    const mouseX = Math.max(0, Math.min(w, clientX - rect.left));
-    const mouseY = Math.max(0, Math.min(h, clientY - rect.top));
-
-    const rawLensX = mouseX - currentLensSize / 2;
-    const rawLensY = mouseY - currentLensSize / 2;
-
-    const clampedLensX = Math.max(0, Math.min(w - currentLensSize, rawLensX));
-    const clampedLensY = Math.max(0, Math.min(h - currentLensSize, rawLensY));
-
-    setLensPos({ x: clampedLensX, y: clampedLensY });
-
-    const zoomW = w * zoomFactor;
-    const zoomH = h * zoomFactor;
-
-    const minOffsetLeft = currentLensSize - zoomW;
-    const maxOffsetLeft = 0;
-    const rawOffsetLeft = (mouseX - clampedLensX) - (mouseX * zoomFactor);
-    const finalOffsetLeft = Math.max(minOffsetLeft, Math.min(maxOffsetLeft, rawOffsetLeft));
-
-    const minOffsetTop = currentLensSize - zoomH;
-    const maxOffsetTop = 0;
-    const rawOffsetTop = (mouseY - clampedLensY) - (mouseY * zoomFactor);
-    const finalOffsetTop = Math.max(minOffsetTop, Math.min(maxOffsetTop, rawOffsetTop));
-
-    setZoomOffset({ x: finalOffsetLeft, y: finalOffsetTop });
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (viewMode !== 'image') return;
-    if (!isZoomed) setIsZoomed(true);
-    updateZoom(e.clientX, e.clientY);
-  };
-
-  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (viewMode !== 'image') return;
-    setIsZoomed(true);
-    updateZoom(e.clientX, e.clientY);
-  };
-
-  const handleMouseLeave = () => {
-    setIsZoomed(false);
-  };
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (viewMode !== 'image' || !e.touches[0]) return;
-    setIsZoomed(true);
-    updateZoom(e.touches[0].clientX, e.touches[0].clientY);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (viewMode !== 'image' || !e.touches[0]) return;
-    updateZoom(e.touches[0].clientX, e.touches[0].clientY);
-  };
-
-  const handleTouchEnd = () => {
-    setIsZoomed(false);
-  };
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -185,15 +88,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
     <div className="flex flex-col gap-4 select-none">
       {/* ── Main Display Area ── */}
       <div
-        ref={containerRef}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        className={`relative w-full aspect-[4/3] bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 flex items-center justify-center transition-all ${viewMode === 'image' ? 'cursor-crosshair' : ''
-          }`}
+        className="relative w-full aspect-[4/3] bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 flex items-center justify-center transition-all"
       >
         {viewMode === 'video' && hasVideo ? (
           <div className="w-full h-full bg-black flex items-center justify-center relative">
@@ -225,9 +120,23 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
           <>
             {/* Base 1x Image (Stays crisp and centered in place) */}
             <div
-              className="relative w-full h-full flex items-center justify-center overflow-hidden cursor-crosshair"
-              onClick={() => setLightboxOpen(true)}
-              title="Click to view full screen"
+              className="relative w-full h-full flex items-center justify-center overflow-hidden"
+              onTouchStart={({ touches }) => {
+                swipeStart.current = touches.length === 1
+                  ? { x: touches[0].clientX, y: touches[0].clientY }
+                  : null;
+              }}
+              onTouchCancel={() => { swipeStart.current = null; }}
+              onTouchEnd={({ changedTouches }) => {
+                const start = swipeStart.current;
+                swipeStart.current = null;
+                const end = changedTouches[0];
+                if (!start || !end || images.length < 2) return;
+                const dx = end.clientX - start.x;
+                const dy = end.clientY - start.y;
+                if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+                setActiveIndex(i => (i + (dx < 0 ? 1 : -1) + images.length) % images.length);
+              }}
             >
               <Image
                 src={currentImage}
@@ -238,43 +147,6 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
                 priority
               />
             </div>
-
-            {/* Floating Square Magnifier Lens / Loupe (Matching reference image) */}
-            {isZoomed && viewMode === 'image' && (
-              <div
-                className="absolute pointer-events-none overflow-hidden rounded-xl border-2 border-white/95 shadow-[0_16px_40px_rgba(0,0,0,0.28),0_4px_12px_rgba(0,0,0,0.12)] bg-white z-30 ring-1 ring-black/10 transition-opacity duration-150"
-                style={{
-                  width: lensSize,
-                  height: lensSize,
-                  left: lensPos.x,
-                  top: lensPos.y,
-                }}
-              >
-                {/* Inside Lens: High-Res Zoomed Image panning precisely under cursor */}
-                <div
-                  className="relative pointer-events-none will-change-transform"
-                  style={{
-                    width: containerSize.w * zoomFactor,
-                    height: containerSize.h * zoomFactor,
-                    transform: `translate3d(${zoomOffset.x}px, ${zoomOffset.y}px, 0)`,
-                  }}
-                >
-                  <Image
-                    src={currentImage}
-                    alt={title || "Zoom Detail"}
-                    fill
-                    sizes="1600px"
-                    className="object-contain pointer-events-none select-none"
-                    priority
-                  />
-                </div>
-
-                {/* Center focus indicator */}
-                <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                  <div className="w-2.5 h-2.5 rounded-full border border-white/80 shadow-[0_0_2px_rgba(0,0,0,0.7)] bg-white/20" />
-                </div>
-              </div>
-            )}
 
             {/* In Stock Badge (Top-left) */}
             <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-gray-100 shadow-sm flex items-center gap-2 pointer-events-none z-20">
@@ -350,7 +222,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
             onClick={() => {
               setActiveIndex(idx);
               setViewMode('image');
-              setIsZoomed(false);
+
             }}
             className={`relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-all ${viewMode === 'image' && activeIndex === idx
                 ? 'border-[#0682E4] ring-2 ring-[#0682E4]/20 opacity-100 shadow-md'
@@ -373,7 +245,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
             type="button"
             onClick={() => {
               setViewMode('video');
-              setIsZoomed(false);
+
             }}
             className={`relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 rounded-xl overflow-hidden border-2 transition-all flex flex-col items-center justify-center bg-slate-900 text-white cursor-pointer ${viewMode === 'video'
                 ? 'border-[#0682E4] ring-2 ring-[#0682E4]/40 opacity-100 shadow-md'
