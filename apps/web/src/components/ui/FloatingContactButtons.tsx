@@ -7,7 +7,7 @@ export function FloatingContactButtons() {
   const pathname = usePathname();
   if (pathname === '/login') return null;
 
-  if (pathname === '/') {
+  if (pathname === '/' || pathname === '/collections' || pathname?.startsWith('/product/')) {
     return (
       <>
         <style>{`@media(max-width:639px){body{padding-bottom:calc(5rem + env(safe-area-inset-bottom))}}`}</style>

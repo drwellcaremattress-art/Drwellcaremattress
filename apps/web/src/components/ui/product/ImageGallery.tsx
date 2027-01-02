@@ -142,7 +142,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
                 src={currentImage}
                 alt={title || "Product Image"}
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes="(max-width: 1023px) 94vw, (max-width: 1536px) 56vw, 850px"
                 className="object-contain pointer-events-none select-none"
                 priority
               />
@@ -233,7 +233,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
               src={img}
               alt={`Thumbnail ${idx + 1}`}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              sizes="88px"
               className="object-cover"
             />
           </button>

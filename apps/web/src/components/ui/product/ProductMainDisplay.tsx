@@ -59,6 +59,12 @@ export function ProductMainDisplay({ product }: ProductMainDisplayProps) {
     currentImages = [colorImg, ...currentImages.filter((img: string) => img !== colorImg)];
   }
 
+  // Skip the old name printed on the legacy Mona Lite diagram.
+  if (product.displayName === 'Mona Softy' && product.slug?.startsWith('mona-lite')) {
+    const photos = currentImages.filter((src: string) => !src.includes('file_up9zgs.png'));
+    if (photos.length) currentImages = photos;
+  }
+
   const handleVariantChange = (idx: number, variantSlug?: string) => {
     setActiveVariantIndex(idx);
     if (variantSlug && typeof window !== 'undefined') {
@@ -76,6 +82,10 @@ export function ProductMainDisplay({ product }: ProductMainDisplayProps) {
         {/* Left: Gallery (7 cols) */}
         <div className="min-w-0 lg:col-span-7 lg:sticky lg:top-28">
           <ImageGallery images={currentImages} videoUrl={currentVideoUrl} title={product.displayName || product.title} badge={activeVariant?.thickness || product.thickness} />
+          {product.displayFeel && <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-200 pt-4 text-sm font-semibold text-[#123449]">
+            <a href="#materials" className="underline underline-offset-4">Explore the layers</a>
+            <a href="#customer-reviews" className="underline underline-offset-4">Customer reviews</a>
+          </div>}
         </div>
 
         {/* Right: Info & Purchase (5 cols) */}

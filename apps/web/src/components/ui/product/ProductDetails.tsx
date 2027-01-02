@@ -121,7 +121,7 @@ export function ProductDetails({ product, activeVariant }: { product?: any; acti
     const photo = activeVariant?.layersImage || product.layersImage || activeVariant?.images?.[0] || product.images?.[0];
     return (
       <div className="space-y-14 text-[#123449]">
-        <section className="grid items-center gap-8 md:grid-cols-2 rounded-3xl bg-[#f5f2ea] p-5 sm:p-10">
+        <section id="materials" className="scroll-mt-32 grid items-center gap-8 md:grid-cols-2 rounded-3xl bg-[#f5f2ea] p-5 sm:p-10">
           <div>
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight">Inside {model.title}</h2>
             <p className="mt-3 text-slate-600">From the sleep surface to the base</p>
@@ -150,7 +150,7 @@ export function ProductDetails({ product, activeVariant }: { product?: any; acti
           {embed ? <iframe src={embed} title={model.title} allowFullScreen className="aspect-video w-full rounded-2xl" />
             : <video src={video} controls playsInline preload="metadata" className="aspect-video w-full rounded-2xl bg-black" />}
         </section>}
-        <ReviewSection productName={model.title} productSlug={product.slug} productCategory={product.category} />
+        <div id="customer-reviews" className="scroll-mt-32"><ReviewSection productName={model.title} productSlug={product.slug} productCategory={product.category} /></div>
       </div>
     );
   }

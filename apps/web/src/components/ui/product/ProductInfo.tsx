@@ -251,7 +251,7 @@ export function ProductInfo({
             <ModelName name={product.displayName || product.title} />
           </h1>
           <p className="mt-2 text-base text-slate-600">{product.displayFeel || activeVariant?.subtitle || product.subtitle}</p>
-          <div className="mt-5 flex flex-wrap items-baseline gap-3">
+          <div className="mt-5 flex flex-wrap items-baseline gap-3 border-t border-slate-200 pt-4">
             <span className="font-heading text-3xl font-bold">₹{displayPrice.toLocaleString('en-IN')}</span>
             {displayOriginalPrice > displayPrice && <>
               <del className="text-lg text-slate-500">₹{displayOriginalPrice.toLocaleString('en-IN')}</del>
@@ -277,8 +277,8 @@ export function ProductInfo({
                 onClick={() => handleSizeClick(size.name)}
                 className={`flex flex-col items-start p-3 rounded-xl border-2 transition-all text-left ${
                   selectedSize === size.name
-                    ? 'border-[#0B1A2A] bg-gray-50'
-                    : 'border-gray-100 hover:border-gray-300'
+                    ? 'border-[#23635d] bg-[#eef6f3]'
+                    : 'border-slate-200 bg-white hover:border-[#23635d]'
                 }`}
               >
                 <div className="flex justify-between items-center w-full mb-1">
@@ -296,14 +296,11 @@ export function ProductInfo({
             ))}
           </div>
 
-          {/* Interactive 3D Thickness Selector */}
+          {/* Thickness selector */}
           <div className="mt-5">
             <div className="flex justify-between items-center mb-3">
               <h3 className="text-sm font-bold text-[#0B1A2A] flex items-center gap-2">
-                Select Thickness
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#7cb93e]/20 text-[#5a8b2a] border border-[#7cb93e]/30 text-[10px] font-extrabold uppercase tracking-wider">
-                  <Sparkles className="w-2.5 h-2.5" /> 3D Engineered Profile
-                </span>
+                Select thickness
               </h3>
             </div>
 
@@ -329,58 +326,13 @@ export function ProductInfo({
                         }
                       }
                     }}
-                    className={`relative overflow-hidden rounded-2xl p-3.5 transition-all duration-300 text-left flex flex-col justify-between border-2 group cursor-pointer ${
-                      isSelected
-                        ? 'bg-gradient-to-br from-[#0B1A2A] via-[#112338] to-[#0B1A2A] text-white border-[#0682E4] shadow-[0_10px_25px_-5px_rgba(6,130,228,0.35)] -translate-y-0.5'
-                        : 'bg-white text-[#0B1A2A] border-gray-100 hover:border-[#0682E4]/40 hover:bg-gray-50/50 shadow-sm'
-                    }`}
+                    aria-pressed={isSelected}
+                    className={`flex items-center justify-center gap-2 rounded-xl border px-2 py-4 text-sm font-semibold transition-colors ${isSelected
+                      ? 'border-[#123449] bg-[#123449] text-white'
+                      : 'border-slate-200 bg-white text-[#123449] hover:border-[#23635d]'}`}
                   >
-                    {isSelected && (
-                      <>
-                        <div className="absolute -right-6 -top-6 w-20 h-20 bg-[#0682E4]/20 rounded-full blur-xl pointer-events-none" />
-                        <div className="absolute -left-6 -bottom-6 w-20 h-20 bg-[#7cb93e]/15 rounded-full blur-xl pointer-events-none" />
-                      </>
-                    )}
-
-                    <div className="flex justify-between items-start w-full mb-2 relative z-10">
-                      <div className="w-9 h-9 shrink-0 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center relative overflow-hidden shadow-inner">
-                        <div className="relative w-5 h-5 flex items-center justify-center" style={{ perspective: '400px' }}>
-                          <motion.div
-                            animate={isSelected ? { rotateZ: [0, 3, -3, 0], y: [0, -1, 0] } : {}}
-                            transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
-                            className="relative w-full h-full flex flex-col justify-end items-center"
-                            style={{ transformStyle: 'preserve-3d', transform: 'rotateX(55deg) rotateZ(-35deg)' }}
-                          >
-                            <div
-                              className="w-5 h-4 rounded-sm bg-gradient-to-tr from-white via-blue-100 to-white shadow-md border border-white/80 absolute"
-                              style={{ transform: 'translateZ(6px)' }}
-                            />
-                            <div
-                              className="w-5 h-4 rounded-sm bg-gradient-to-tr from-[#7cb93e] to-[#9ad15c] shadow-sm absolute opacity-90"
-                              style={{ transform: 'translateZ(3px)' }}
-                            />
-                            <div className="w-5 h-4 rounded-sm bg-gradient-to-tr from-[#0682E4] to-[#3a9ef5] shadow-lg absolute" />
-                          </motion.div>
-                        </div>
-                      </div>
-
-                      {isSelected && (
-                        <span className="w-5 h-5 rounded-full bg-[#7cb93e] flex items-center justify-center text-[#0B1A2A] shadow-md">
-                          <Check className="w-3 h-3 stroke-[3]" />
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="relative z-10">
-                      <div className="flex items-baseline gap-1">
-                        <span className={`text-2xl font-black tabular-nums tracking-tight ${isSelected ? 'text-white' : 'text-[#0B1A2A]'}`}>
-                          {thickNum}
-                        </span>
-                        <span className={`text-xs font-bold uppercase tracking-wider ${isSelected ? 'text-[#7cb93e]' : 'text-[#64748b]'}`}>
-                          {thickUnit}
-                        </span>
-                      </div>
-                    </div>
+                    {isSelected && <Check size={16} aria-hidden="true" />}
+                    {thickNum} {thickUnit}
                   </button>
                 );
               })}
