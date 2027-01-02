@@ -123,7 +123,7 @@ export function ProductDetails({ product, activeVariant }: { product?: any; acti
       <div className="space-y-14 text-[#123449]">
         <section id="materials" className="scroll-mt-32 grid items-center gap-8 md:grid-cols-2 rounded-3xl bg-[#f5f2ea] p-5 sm:p-10">
           <div>
-            <h2 className="font-heading text-4xl sm:text-5xl font-black tracking-tight">Inside {model.title}</h2>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight">Inside {model.title}</h2>
             <p className="mt-3 text-lg font-medium text-slate-700">From the sleep surface to the base</p>
             <ol className="mt-6 divide-y divide-[#123449]/15">
               {model.layers.map((layer,index) => (
@@ -146,7 +146,7 @@ export function ProductDetails({ product, activeVariant }: { product?: any; acti
           ].map(([label,value]) => <div key={label}><dt className="text-base font-semibold text-slate-600">{label}</dt><dd className="mt-1 text-lg sm:text-xl font-extrabold">{value}</dd></div>)}
         </dl>
         {video && <section className="mx-auto max-w-4xl">
-          <h2 className="mb-6 text-3xl sm:text-4xl font-heading font-black">A closer look at {model.title}</h2>
+          <h2 className="mb-6 text-2xl sm:text-3xl font-heading font-bold">A closer look at {model.title}</h2>
           {embed ? <iframe src={embed} title={model.title} allowFullScreen className="aspect-video w-full rounded-2xl" />
             : <video src={video} controls playsInline preload="metadata" className="aspect-video w-full rounded-2xl bg-black" />}
         </section>}
@@ -238,7 +238,7 @@ export function ProductDetails({ product, activeVariant }: { product?: any; acti
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="font-heading text-4xl sm:text-5xl font-extrabold text-[#0B1A2A] mb-4 tracking-tight"
+              className="font-heading text-2xl sm:text-3xl font-bold text-[#0B1A2A] mb-4 tracking-tight"
             >
               What&apos;s inside the mattress?
             </motion.h2>

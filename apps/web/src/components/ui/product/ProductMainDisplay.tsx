@@ -78,18 +78,18 @@ export function ProductMainDisplay({ product }: ProductMainDisplayProps) {
 
   return (
     <div className="flex flex-col gap-10 lg:gap-14">
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-7 lg:gap-9 xl:gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-6 lg:gap-8 xl:gap-10 items-start">
         {/* Left: Gallery (7 cols) */}
         <div className="min-w-0 lg:sticky lg:top-7">
           <ImageGallery images={currentImages} videoUrl={currentVideoUrl} title={product.displayName || product.title} badge={activeVariant?.thickness || product.thickness} />
-          {product.displayFeel && <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 text-base font-bold text-[#123449]">
+          {product.displayFeel && <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-3 text-sm font-semibold text-[#123449]">
             <a href="#materials" className="underline underline-offset-4">Explore the layers</a>
             <a href="#customer-reviews" className="underline underline-offset-4">Customer reviews</a>
           </div>}
         </div>
 
         {/* Right: Info & Purchase (5 cols) */}
-        <div className="min-w-0 lg:rounded-[28px] lg:border lg:border-[#dce6df] lg:bg-[#f8faf7] lg:p-6 xl:p-8">
+        <div className="min-w-0 lg:rounded-xl lg:border lg:border-[#e1e7e9] lg:bg-white lg:p-5 xl:p-6">
           <ProductInfo 
             product={{
               ...product,

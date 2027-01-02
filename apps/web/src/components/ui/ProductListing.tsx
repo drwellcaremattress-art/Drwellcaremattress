@@ -341,7 +341,7 @@ function ProductListingContent({
       <section className="mx-auto max-w-[1450px] px-5 sm:px-8 lg:px-14 pt-10 sm:pt-16 pb-14 text-[#0B1A2A]" aria-labelledby="collection-title">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="collection-title" className="font-heading text-4xl sm:text-5xl font-black tracking-tight">{query ? 'Results for “' + query + '”' : group || 'Shop by comfort'}</h2>
+            <h2 id="collection-title" className="font-heading text-3xl sm:text-4xl font-bold tracking-tight">{query ? 'Results for “' + query + '”' : group || 'Shop by comfort'}</h2>
           </div>
           <select aria-label="Sort mattresses" className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-base font-bold"
             value={sortBy} onChange={e => setSortBy(e.target.value)}>
@@ -366,7 +366,7 @@ function ProductListingContent({
                 </button>
               </div>
               <div className="flex flex-1 flex-col px-1 pt-5 pb-4">
-                <h3 className="font-heading text-3xl lg:text-4xl font-black tracking-tight"><ModelName name={product.title} /></h3>
+                <h3 className="font-heading text-xl sm:text-2xl lg:text-[26px] font-bold tracking-tight"><ModelName name={product.title} /></h3>
                 <p className="mt-2 mb-4 text-lg font-semibold leading-snug text-slate-700">{product.feel}</p>
                 <div className="mt-auto border-t border-slate-100 pt-4 flex flex-wrap justify-between gap-2 text-base font-bold">
                   <span>{formatThicknessDisplay(product.thickness)} thick</span>
@@ -374,7 +374,7 @@ function ProductListingContent({
                 </div>
                 <div className="flex items-baseline flex-wrap gap-2 my-4">
                   <span className="text-sm font-bold text-slate-600">From</span>
-                  <span className="text-3xl font-black text-[#0B1A2A] tracking-tight leading-tight block">{product.price}</span>
+                  <span className="text-2xl font-bold text-[#0B1A2A] tracking-tight leading-tight block">{product.price}</span>
                   {product.originalPrice > product.priceValue && <del className="text-base font-semibold text-slate-500">₹{Number(product.originalPrice).toLocaleString('en-IN')}</del>}
                 </div>
                 <Link href={`/product/${product.slug}`} className="flex items-center justify-center gap-2 rounded-2xl bg-[#123449] py-4 text-white text-lg font-extrabold hover:bg-[#09466f]">
@@ -385,7 +385,7 @@ function ProductListingContent({
           ))}
           <aside className="flex flex-col justify-center rounded-2xl bg-[#eef4f2] text-[#123449] p-7 sm:p-9">
             <p className="text-xs uppercase tracking-[.2em] font-bold text-[#23635d]">Buying guide</p>
-            <h3 className="font-heading text-3xl font-bold mt-3 mb-6">Before you choose</h3>
+            <h3 className="font-heading text-2xl font-bold mt-3 mb-5">Before you choose</h3>
             {[
               ['How do I measure my bed?', 'Measure the inner length and width of the cot in inches. Use the smaller reading if the two ends differ.'],
               ['Foam or latex?', 'Memory foam gently cradles you. Latex springs back more quickly when you change position.'],
@@ -592,7 +592,7 @@ function ProductListingContent({
                                     ₹{Number(product.originalPrice).toLocaleString('en-IN')}
                                   </span>
                                 )}
-                                <span className="text-3xl font-black text-[#0B1A2A] tracking-tight leading-tight block">
+                                <span className="text-2xl font-bold text-[#0B1A2A] tracking-tight leading-tight block">
                                   {product.price}
                                 </span>
                               </div>

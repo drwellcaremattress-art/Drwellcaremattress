@@ -240,25 +240,25 @@ export function ProductInfo({
 
   return (
     <>
-      <div className="flex flex-col gap-7">
+      <div className="flex flex-col gap-5">
 
         <header className="text-[#123449]">
-          <div className="flex flex-wrap items-center gap-2 text-base sm:text-lg font-bold text-[#23635d]">
-            <ShieldCheck size={23} /> {displayWarranty} year warranty
+          <div className="flex flex-wrap items-center gap-2 text-sm sm:text-[15px] font-semibold text-[#23635d]">
+            <ShieldCheck size={19} /> {displayWarranty} year warranty
             <span className="text-slate-300">·</span> {selectedThickness}
           </div>
-          <h1 className="mt-4 font-heading text-[clamp(2.7rem,5.1vw,4.25rem)] leading-[1.07] font-black tracking-[-.045em] break-words">
+          <h1 className="mt-2.5 font-heading text-[clamp(1.9rem,2.7vw,2.65rem)] leading-[1.12] font-bold tracking-[-.035em] break-words">
             <ModelName name={product.displayName || product.title} />
           </h1>
-          <p className="mt-3 text-lg sm:text-xl font-semibold leading-snug text-slate-700">{product.displayFeel || activeVariant?.subtitle || product.subtitle}</p>
-          <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 border-t border-[#d7e2de] pt-5">
-            <span className="font-heading text-[clamp(2.4rem,3.9vw,3.5rem)] leading-none font-black tracking-[-.04em] tabular-nums">₹{displayPrice.toLocaleString('en-IN')}</span>
+          <p className="mt-2 text-base font-medium leading-relaxed text-slate-700">{product.displayFeel || activeVariant?.subtitle || product.subtitle}</p>
+          <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-2 border-t border-[#e5e9eb] pt-4">
+            <span className="font-heading text-[clamp(1.75rem,2.6vw,2.25rem)] leading-none font-bold tracking-[-.03em] tabular-nums">₹{displayPrice.toLocaleString('en-IN')}</span>
             {displayOriginalPrice > displayPrice && <>
-              <del className="text-xl font-semibold text-slate-500">₹{displayOriginalPrice.toLocaleString('en-IN')}</del>
-              <span className="inline-flex rounded-lg bg-[#e1efd5] text-[#275526] px-3 py-1.5 text-base font-extrabold">Save ₹{(displayOriginalPrice - displayPrice).toLocaleString('en-IN', { maximumFractionDigits: 0 })}</span>
+              <del className="text-base font-medium text-slate-500">₹{displayOriginalPrice.toLocaleString('en-IN')}</del>
+              <span className="inline-flex rounded-lg bg-[#e1efd5] text-[#275526] px-2.5 py-1 text-sm font-semibold">Save ₹{(displayOriginalPrice - displayPrice).toLocaleString('en-IN', { maximumFractionDigits: 0 })}</span>
             </>}
           </div>
-          <p className="mt-3 text-base sm:text-lg font-medium text-slate-700">
+          <p className="mt-2 text-sm sm:text-[15px] font-medium text-slate-700">
             {selectedSubSize && <>{selectedSubSize.dim} · </>}₹{rate} per sq ft
           </p>
         </header>
@@ -266,29 +266,29 @@ export function ProductInfo({
         {/* Configuration: Size */}
         <div>
           <div className="flex justify-between items-center mb-3">
-            <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B1A2A]">Select Size</h3>
+            <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#0B1A2A]">Select Size</h3>
             
           </div>
-          <details className="mb-4 text-base text-slate-700"><summary className="cursor-pointer font-semibold">How to measure your cot</summary><p className="mt-2">Measure the inside length and width in inches. Choose the matching dimensions below or select a custom size.</p></details>
-          <div className="grid grid-cols-2 gap-3">
+          <details className="mb-3 text-sm text-slate-700"><summary className="cursor-pointer font-semibold">How to measure your cot</summary><p className="mt-2">Measure the inside length and width in inches. Choose the matching dimensions below or select a custom size.</p></details>
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-2">
             {sizes.map((size) => (
               <button
                 key={size.name}
                 onClick={() => handleSizeClick(size.name)}
                 aria-pressed={selectedSize === size.name}
-                className={`flex flex-col items-start min-w-0 gap-1 px-3.5 py-4 sm:p-4 rounded-2xl border-2 transition-all text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0873b7] ${
+                className={`flex flex-col items-start min-w-0 gap-1 px-3 py-3 rounded-lg border transition-all text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0873b7] ${
                   selectedSize === size.name
                     ? 'border-[#0873b7] bg-[#eaf4fb] ring-1 ring-[#0873b7] shadow-sm'
                     : 'border-[#d7e1e5] bg-white hover:border-[#0873b7]'
                 }`}
               >
-                <div className="flex justify-between items-center w-full mb-1">
-                  <span className={`font-extrabold text-lg sm:text-xl ${selectedSize === size.name ? 'text-[#006eaf]' : 'text-[#123449]'}`}>
+                <div className="flex justify-between items-center gap-1 w-full">
+                  <span className={`font-semibold text-base ${selectedSize === size.name ? 'text-[#006eaf]' : 'text-[#123449]'}`}>
                     {size.name}
                   </span>
-                  {selectedSize === size.name && <Check className="w-5 h-5 text-[#006eaf]" />}
+                  {selectedSize === size.name && <Check className="w-4 h-4 shrink-0 text-[#006eaf]" />}
                 </div>
-                <span className="text-sm sm:text-base text-slate-700 font-semibold tabular-nums">
+                <span className="text-[13px] text-slate-600 font-medium tabular-nums">
                   {selectedSize === size.name && selectedSubSize
                     ? selectedSubSize.dim
                     : size.dim}
@@ -298,14 +298,14 @@ export function ProductInfo({
           </div>
 
           {/* Thickness selector */}
-          <div className="mt-5">
+          <div className="mt-4">
             <div className="flex justify-between items-center mb-3">
-              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B1A2A] flex items-center gap-2">
+              <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#0B1A2A] flex items-center gap-2">
                 Select thickness
               </h3>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2">
               {(product.thicknessVariants && product.thicknessVariants.length > 0 ? product.thicknessVariants : [{ thickness: product.thickness || '6 Inch', priceValue: product.price, price: typeof product.price === 'number' ? `₹${product.price.toLocaleString('en-IN')}` : product.price }]).map((variant: any, idx: number) => {
                 const isSelected = product.thicknessVariants && product.thicknessVariants.length > 0 ? activeVariantIndex === idx : true;
                 const thickNum = variant.thickness.split(' ')[0];
@@ -328,7 +328,7 @@ export function ProductInfo({
                       }
                     }}
                     aria-pressed={isSelected}
-                    className={`flex items-center justify-center gap-2 rounded-2xl border-2 px-2 py-4 text-lg sm:text-xl font-extrabold transition-colors ${isSelected
+                    className={`flex items-center justify-center gap-2 rounded-lg border px-2 py-3 text-base font-semibold transition-colors ${isSelected
                       ? 'border-[#123449] bg-[#123449] text-white shadow-sm'
                       : 'border-slate-200 bg-white text-[#123449] hover:border-[#0873b7]'}`}
                   >
@@ -341,11 +341,11 @@ export function ProductInfo({
           </div>
 
           {/* Color Selection */}
-          <div className="mt-5">
+          <div className="mt-4">
             <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
-              <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B1A2A] flex flex-wrap items-center gap-2">
+              <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#0B1A2A] flex flex-wrap items-center gap-2">
                 <span>Select Fabric Color:</span>
-                <span className="text-[#0682E4] font-extrabold">{activeColorName}</span>
+                <span className="text-[#0682E4] font-semibold">{activeColorName}</span>
               </h3>
             </div>
             <div className="flex flex-wrap gap-2.5">
@@ -357,9 +357,9 @@ export function ProductInfo({
                     type="button"
                     onClick={() => handleColorSelect(col.name)}
                     aria-pressed={isSelected}
-                    className={`px-4 py-3 rounded-xl border-2 font-extrabold text-base transition-all flex items-center gap-2 cursor-pointer ${
+                    className={`px-3 py-2.5 rounded-lg border font-semibold text-sm transition-all flex items-center gap-2 cursor-pointer ${
                       isSelected
-                        ? 'border-[#0B1A2A] bg-[#0B1A2A] text-white shadow-md scale-[1.02]'
+                        ? 'border-[#0B1A2A] bg-[#0B1A2A] text-white shadow-sm'
                         : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
@@ -377,7 +377,7 @@ export function ProductInfo({
           {/* Custom Size Toggle */}
           <button
             onClick={() => setCustomOpen(o => !o)}
-            className="mt-4 w-full border border-dashed border-[#8cabbc] rounded-xl p-4 text-base font-bold text-[#123449] hover:bg-gray-50 transition-colors flex items-center justify-between"
+            className="mt-4 w-full border border-dashed border-[#8cabbc] rounded-lg p-3 text-sm font-semibold text-[#123449] hover:bg-gray-50 transition-colors flex items-center justify-between"
           >
             <span>Need a Custom Size? <span className="text-sm font-bold text-[#006eaf] ml-1">(Calculated at ₹{rate}/Sq.Ft)</span></span>
             <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${customOpen ? 'rotate-180' : ''}`} />
@@ -485,17 +485,17 @@ export function ProductInfo({
         </div>
 
         {/* Actions */}
-        <div className="flex flex-col gap-3 mt-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
           <Button
             size="lg"
-            className="w-full bg-white border border-[#123449] hover:bg-slate-100 text-[#123449] h-16 rounded-2xl font-extrabold text-lg sm:text-xl"
+            className="w-full bg-white border border-[#123449] hover:bg-slate-100 text-[#123449] h-12 rounded-lg font-semibold text-base"
             onClick={handleAddToCart}
           >
             Add to Cart — ₹{displayPrice.toLocaleString('en-IN')}
           </Button>
           <Button
             size="lg"
-            className="w-full bg-[#0b466c] hover:bg-[#123449] text-white h-16 rounded-2xl font-extrabold text-lg sm:text-xl shadow-lg"
+            className="w-full bg-[#0b466c] hover:bg-[#123449] text-white h-12 rounded-lg font-semibold text-base shadow-lg"
             onClick={() => {
               handleAddToCart();
               if (!session) {
@@ -534,7 +534,7 @@ export function ProductInfo({
                   <BedDouble className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h2 className="font-heading text-lg sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
+                  <h2 className="font-heading text-lg sm:text-xl font-bold tracking-tight text-white leading-tight">
                     {selectedSize} Mattress Sizes
                   </h2>
                   <p className="text-sm sm:text-base text-white font-medium">
@@ -602,7 +602,7 @@ export function ProductInfo({
                     {/* Price Column */}
                     <div className="col-span-4 text-right">
                       <span
-                        className={`text-base sm:text-xl tracking-tight ${isSelected ? 'font-black' : 'font-bold'}`}
+                        className={`text-base sm:text-lg tracking-tight ${isSelected ? 'font-black' : 'font-bold'}`}
                         style={isSelected ? { color: sizeData.color } : { color: '#0B1A2A' }}
                       >
                         ₹{row.price.toLocaleString('en-IN')}

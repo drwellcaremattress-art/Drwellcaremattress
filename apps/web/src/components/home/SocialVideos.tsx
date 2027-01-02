@@ -27,7 +27,7 @@ export function SocialVideos() {
       <div className="max-w-[1450px] mx-auto py-12 sm:py-20 px-5 sm:px-8 lg:px-12 grid lg:grid-cols-[minmax(220px,.34fr)_minmax(0,1fr)] gap-8 lg:gap-12 items-center">
         <div>
           <p className="font-extrabold text-base text-[#16634c]">Customer reviews</p>
-          <h2 className="font-heading font-black text-4xl lg:text-5xl xl:text-6xl tracking-[-.05em] leading-[1.06] mt-3">Hear from our customers.</h2>
+          <h2 className="font-heading font-bold text-3xl lg:text-4xl tracking-[-.03em] leading-[1.06] mt-3">Hear from our customers.</h2>
           <p className="text-lg sm:text-xl font-semibold leading-relaxed mt-4 max-w-lg">Real experiences, in their own words.</p>
           <div className="flex items-center gap-3 mt-6">
             <button type="button" onClick={() => move(-1)} aria-label="Previous customer review" className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-[#10354b] grid place-items-center hover:bg-white"><ChevronLeft size={27} /></button>
