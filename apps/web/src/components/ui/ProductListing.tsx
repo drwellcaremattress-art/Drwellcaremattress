@@ -18,7 +18,6 @@ import {
   Sparkles,
   Maximize2
 } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { PRODUCT_CATALOG, getDeduplicatedCatalog } from '@/lib/catalog';
 import { LuxuryHRSeriesSection } from '@/components/series/LuxuryHRSeriesSection';
 import { BondedSeriesSection } from '@/components/series/BondedSeriesSection';
@@ -463,18 +462,23 @@ function ProductListingContent({
           ) : (
             <div className={`grid grid-cols-2 md:grid-cols-2 ${!hasFilterSidebar || gridCols === 3 ? 'lg:grid-cols-3' : 'xl:grid-cols-2'} gap-3 md:gap-8`}>
               {processedProducts.map((product, index) => (
-                <motion.div
+                <div
                   key={product.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, delay: (index % 4) * 0.1 }}
                   className="bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 flex flex-col shadow-[0_4px_20px_-10px_rgba(0,0,0,0.06)] group hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.12)] transition-all duration-300 border border-gray-100 hover:border-gray-200 hover:-translate-y-1"
                 >
 
                     {/* Image & Wishlist */}
                     <div className="relative rounded-xl sm:rounded-2xl overflow-hidden aspect-[4/3] bg-[#f8fafc] mb-3 sm:mb-4">
-                      <Image src={product.image} alt={product.title} fill sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out" />
+                      <Link href={`/product/${product.slug}`} className="absolute inset-0 block" aria-label={product.title}>
+                        <Image
+                          src={product.image}
+                          alt={product.title}
+                          fill
+                          loading={index < 3 ? 'eager' : 'lazy'}
+                          sizes="(max-width: 767px) calc(50vw - 46px), (max-width: 1023px) 320px, (max-width: 1279px) 270px, (max-width: 1535px) 355px, 440px"
+                          className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                        />
+                      </Link>
 
                       <button
                         onClick={(e) => toggleWishlist(product, e)}
@@ -610,7 +614,7 @@ function ProductListingContent({
                       </Link>
                     </div>
 
-                                    </motion.div>
+                                    </div>
               ))}
                                   </div>
           )}
@@ -627,4 +631,3 @@ function ProductListingContent({
                             </Suspense>
                             );
 }
-
