@@ -1,227 +1,20 @@
 "use client";
 
 import Image from 'next/image';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 import { ProductListing } from '@/components/ui/ProductListing';
 import { HomeHeroSection } from '@/components/home/HomeHeroSection';
-import { Real3DTrustCards } from '@/components/home/Real3DTrustCards';
 import { ReviewsMarquee } from '@/components/home/ReviewsMarquee';
-import ProductMarqueeShowcase from '@/components/home/ProductMarqueeShowcase';
-import { Activity, ShieldCheck, Truck, ArrowRight, Cloud, Moon, Award, Star, CheckCircle2, Heart, Wind, Check, Sparkles, Layers, Zap } from 'lucide-react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { Activity, ShieldCheck, Award, CheckCircle2, Heart, Wind } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function Home() {
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8 } }
-  };
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.2 }
-    }
-  };
-
   return (
-    <div className="flex flex-col pb-0 bg-white overflow-x-clip" ref={containerRef}>
-
-      {/* 1. New 3-Part Hero Showcase Grid */}
+    <div className="flex flex-col bg-white overflow-x-clip">
       <HomeHeroSection />
-
-      {/* 2. Real Interactive 3D Slanted Badges (Matching Reference Exactly) */}
-      <Real3DTrustCards />
-
-
-      {/* 3. Science of Sleep Section (NEW) */}
-      {/* The Journey Section */}
-      <section className="py-24 relative z-20 bg-[#0B1A2A]">
-        <div className="container mx-auto px-4">
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            className="grid lg:grid-cols-2 gap-16 items-center"
-          >
-            {/* Text block (Moved to the left side) */}
-            <motion.div variants={fadeUpVariants} className="space-y-8">
-              <div>
-                <h2 className="font-heading text-4xl sm:text-5xl font-bold text-white leading-tight mb-6">
-                  Born from a passion for <span className="text-[#7cb93e]">healing.</span>
-                </h2>
-                <p className="text-lg text-white/70 leading-relaxed font-body">
-                  Dr. Well Mattress started with a simple observation by our founders: modern lifestyles were breaking our backs, and traditional mattresses were only making it worse.
-                </p>
-              </div>
-
-              <div className="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/10 before:to-transparent">
-                <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-[#0B1A2A] text-[#7cb93e] group-[.is-active]:bg-[#7cb93e] group-[.is-active]:text-white shadow-[0_0_15px_rgba(124,185,62,0.5)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 transition-colors duration-500">
-                    <span className="font-bold text-sm">01</span>
-                  </div>
-                  <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white/5 backdrop-blur-sm border border-white/10 p-5 rounded-2xl shadow-xl">
-                    <h4 className="text-white font-bold text-lg mb-1">The Discovery</h4>
-                    <p className="text-white/60 text-sm">Identifying the critical link between spinal alignment and deep REM sleep.</p>
-                  </div>
-                </div>
-
-                <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-[#0B1A2A] text-white/50 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-                    <span className="font-bold text-sm">02</span>
-                  </div>
-                  <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white/5 backdrop-blur-sm border border-white/10 p-5 rounded-2xl">
-                    <h4 className="text-white font-bold text-lg mb-1">Engineering Comfort</h4>
-                    <p className="text-white/60 text-sm">Developing our proprietary multi-layer foam technology.</p>
-                  </div>
-                </div>
-
-                <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-[#0B1A2A] text-white/50 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
-                    <span className="font-bold text-sm">03</span>
-                  </div>
-                  <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white/5 backdrop-blur-sm border border-white/10 p-5 rounded-2xl">
-                    <h4 className="text-white font-bold text-lg mb-1">Redefining Standards</h4>
-                    <p className="text-white/60 text-sm">Becoming the top-rated orthopaedic mattress in India.</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Image block (Moved to the right side) */}
-            <motion.div variants={fadeUpVariants} className="relative w-full aspect-[4/3] group mt-12 lg:mt-0">
-              <Image src="/images/hero2.png"
-                alt="Dr. Well Mattress Clinical Research"
-                fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-contain transition-transform duration-1000 group-hover:scale-105"
-              />
-
-              {/* Overlay stat card */}
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="absolute -bottom-6 left-4 right-4 md:bottom-0 md:left-12 md:right-12 bg-[#0B1A2A]/95 backdrop-blur-xl border border-white/20 p-6 rounded-2xl z-30 shadow-2xl"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[#7cb93e]/20 flex items-center justify-center text-[#7cb93e] shrink-0">
-                    <Activity className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p className="text-white text-xl sm:text-2xl font-bold font-heading">10,000+</p>
-                    <p className="text-white/60 text-xs sm:text-sm font-medium">Hours of Clinical Sleep Research</p>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Product Images Runway Marquee (Between Journey & Giant Text Banner) ── */}
-      <ProductMarqueeShowcase />
-
-      {/* Marquee Footer Banner (Original Dark Background & Dual Opposite Direction Tracks) */}
-      <div className="relative w-full overflow-hidden bg-gradient-to-br from-[#0c1824] via-[#102a43] to-[#0c1824] py-14 sm:py-24 flex flex-col items-center justify-center shadow-[inset_0_0_100px_rgba(0,0,0,0.5)] border-y border-white/5 select-none">
-
-        {/* Decorative elements */}
-        <div className="absolute inset-0 overflow-hidden z-0 pointer-events-none">
-          <div className="absolute top-[-50%] left-[-20%] w-[70%] h-[150%] bg-[#0682E4] opacity-[0.07] blur-[120px] rounded-full mix-blend-screen"></div>
-          <div className="absolute bottom-[-50%] right-[-20%] w-[70%] h-[150%] bg-[#6CB50E] opacity-[0.07] blur-[120px] rounded-full mix-blend-screen"></div>
-          <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.05) 1.5px, transparent 1.5px)', backgroundSize: '32px 32px' }}></div>
-        </div>
-
-        {/* Dual Opposite Marquee Container */}
-        <div className="w-full flex flex-col gap-4 sm:gap-6 relative z-10 before:absolute before:left-0 before:top-0 before:z-20 before:h-full before:w-[60px] md:before:w-[200px] before:bg-gradient-to-r before:from-[#0c1824] before:to-transparent after:absolute after:right-0 after:top-0 after:z-20 after:h-full after:w-[60px] md:after:w-[200px] after:bg-gradient-to-l after:from-[#0c1824] after:to-transparent">
-
-          {/* TRACK 1: Flows Left */}
-          <div className="flex w-full whitespace-nowrap overflow-hidden">
-            <motion.div
-              animate={{ x: ["0%", "-50%"] }}
-              transition={{ repeat: Infinity, ease: "linear", duration: 32 }}
-              className="flex items-center min-w-max hover:[animation-play-state:paused]"
-            >
-              {[...Array(2)].map((_, groupIndex) => (
-                <div key={`track1-grp-${groupIndex}`} className="flex items-center">
-                  {[...Array(3)].map((_, i) => (
-                    <div key={`track1-${groupIndex}-${i}`} className="flex items-center space-x-6 sm:space-x-8 md:space-x-12 mx-3 sm:mx-4 md:mx-6">
-                      <p className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-heading font-black tracking-tight uppercase text-transparent" style={{ WebkitTextStroke: '2px rgba(255,255,255,0.15)' }}>
-                        Better Sleep.
-                      </p>
-                      <p className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-heading font-black tracking-tight uppercase text-white">
-                        Better Health.
-                      </p>
-                      <p className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-heading font-black tracking-tight uppercase text-[#0682E4] drop-shadow-[0_0_20px_rgba(6,130,228,0.4)]">
-                        Better You.
-                      </p>
-                      <div className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 rounded-full bg-[#6CB50E] shadow-[0_0_20px_rgba(108,181,14,0.6)]"></div>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* TRACK 2: Flows Right (Opposite Direction) */}
-          <div className="flex w-full whitespace-nowrap overflow-hidden">
-            <motion.div
-              animate={{ x: ["-50%", "0%"] }}
-              transition={{ repeat: Infinity, ease: "linear", duration: 36 }}
-              className="flex items-center min-w-max hover:[animation-play-state:paused]"
-            >
-              {[...Array(2)].map((_, groupIndex) => (
-                <div key={`track2-grp-${groupIndex}`} className="flex items-center">
-                  {[...Array(3)].map((_, i) => (
-                    <div key={`track2-${groupIndex}-${i}`} className="flex items-center space-x-6 sm:space-x-8 md:space-x-12 mx-3 sm:mx-4 md:mx-6">
-                      <p className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-heading font-black tracking-tight uppercase text-white">
-                        Doctor Certified.
-                      </p>
-                      <p className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-heading font-black tracking-tight uppercase text-transparent" style={{ WebkitTextStroke: '2px rgba(255,255,255,0.15)' }}>
-                        10-Year Warranty.
-                      </p>
-                      {/* <p className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-heading font-black tracking-tight uppercase text-[#6CB50E] drop-shadow-[0_0_20px_rgba(108,181,14,0.6)]">
-                        100-Night Trial.
-                      </p> */}
-                      <p className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-heading font-black tracking-tight uppercase text-[#0682E4] drop-shadow-[0_0_20px_rgba(6,130,228,0.4)]">
-                        Zero Motion Transfer.
-                      </p>
-                      <div className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 rounded-full bg-[#0682E4] shadow-[0_0_20px_rgba(6,130,228,0.6)]"></div>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </motion.div>
-          </div>
-
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="container mx-auto px-4 text-center mt-12 sm:mt-16 relative z-20"
-        >
-          <p className="text-white/80 max-w-lg mx-auto text-base sm:text-lg md:text-xl font-medium tracking-wide">
-            Join thousands of Indians who have upgraded their sleep experience.
-          </p>
-        </motion.div>
+      <div id="product-listing-section" className="scroll-mt-28">
+        <ProductListing showFilters={false} homeCollection />
       </div>
-
-      {/* 4. Products Listing Section - 3 Cards Per Row, Filter Removed */}
-      <div id="product-listing-section">
-        <ProductListing showFilters={false} gridCols={3} headingTitle="All Mattresses" />
-      </div>
-
-      {/* The Wellcare Standard Section */}
+      <ReviewsMarquee />
       <section className="py-24 relative z-20 bg-[#0B1A2A]">
         <div className="container mx-auto px-4">
           <motion.div
@@ -465,10 +258,6 @@ export default function Home() {
           </div>
         </div>
       </motion.section>
-
-      {/* 4. Verified Customer Reviews Marquee (Minimal & Elegant) */}
-      <ReviewsMarquee />
-
     </div>
   );
 }

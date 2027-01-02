@@ -127,10 +127,10 @@ export function HomeHeroSection() {
           <video key={String(portrait)} ref={player} muted loop playsInline aria-hidden="true"
             src={portrait ? tallClip : wideClip} />
         )}
-        <Link href="/collections" className="dw-main">
+        <Link href="#product-listing-section" className="dw-main">
           <Image src="/images/logo.png" alt="Dr. Well Care" width={135} height={115} priority />
           <h1>{pongal ? <>Pongal Offer<strong>40% <span>OFF</span></strong></> : campaign}</h1>
-          <span className="dw-shop">Explore All Mattresses <ArrowRight size={18} aria-hidden="true" /></span>
+          <span className="dw-shop">Explore 5 Mattresses <ArrowRight size={18} aria-hidden="true" /></span>
         </Link>
         {pongal && <button type="button" className="dw-play" aria-label={paused ? 'Play banner' : 'Pause banner'}
           onClick={() => setPaused(!paused)}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>}
