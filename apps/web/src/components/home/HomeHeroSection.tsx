@@ -149,23 +149,24 @@ export function HomeHeroSection() {
 .dw-fade{background:linear-gradient(90deg,#fff2df 0%,#fff2df 33%,rgba(255,242,223,.98) 35%,transparent 51%)}
 .dw-copy{position:relative;display:flex;align-items:center;flex-direction:column;width:39%;gap:clamp(9px,1.2vw,22px)}
 .dw-copy img{width:clamp(68px,7.8vw,138px);height:auto;mix-blend-mode:multiply}
-.dw-copy h1{font:700 clamp(64px,7.4vw,112px)/.93 Georgia,serif;letter-spacing:-.045em;text-align:center;margin:0;color:#842337}
-.dw-copy h1 span{display:block;font-style:italic;color:#aa5314}
+.dw-copy h1{font:700 clamp(36px,4.6vw,78px)/1.06 Georgia,serif;letter-spacing:-.045em;text-align:center;margin:0;color:#842337}
+.dw-copy h1 strong{display:block;font:900 clamp(58px,7.6vw,128px)/1.08 Arial,sans-serif;letter-spacing:-.065em;color:#ac4210;white-space:nowrap}
+.dw-copy h1 span{font-size:.54em;letter-spacing:-.045em}
 .dw-action{display:inline-flex;align-items:center;gap:10px;background:#0c3659;color:white;border-radius:40px;font-size:clamp(14px,1.2vw,20px);padding:.85em 1.35em;font-weight:700;margin-top:6px}
 .dw-action:hover{background:#155987}
-.dw-pause{position:absolute;bottom:16px;right:20px;display:grid;place-items:center;width:40px;height:40px;background:#132c45cc;color:white;border-radius:50%}
+.dw-pause{position:absolute;bottom:16px;right:100px;display:grid;place-items:center;width:40px;height:40px;background:#132c45cc;color:white;border-radius:50%}
 .dw-copy h1{animation:dw-rise .8s ease-out}
 @keyframes dw-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:767px){
 .dw-main{align-items:flex-start}
-.dw-hero{height:calc(215px + 75vw);align-items:flex-start}
+.dw-hero{height:calc(228px + 75vw);align-items:flex-start}
 .dw-scene{top:auto;height:82vw;width:163%;left:auto;right:0}
 .dw-film{top:auto;left:0;height:78vw;width:100%}
-.dw-fade{background:linear-gradient(#fff2df 0px,#fff2df 215px,transparent calc(215px + 13vw))}
-.dw-copy{width:100%;padding-top:10px;gap:9px}
-.dw-copy img{width:70px}
-.dw-copy h1{font-size:clamp(40px,12vw,58px);line-height:1.06}
-.dw-copy h1 span{display:inline}
+.dw-fade{background:linear-gradient(#fff2df 0px,#fff2df 228px,transparent calc(228px + 13vw))}
+.dw-copy{width:100%;padding-top:8px;gap:5px}
+.dw-copy img{width:60px}
+.dw-copy h1{font-size:clamp(28px,8vw,36px);line-height:1.06}
+.dw-copy h1 strong{font-size:clamp(46px,13vw,60px)}
 .dw-action{margin-top:0;font-size:14px}
 .dw-pause{right:auto;left:14px;bottom:12px}
 }
@@ -185,7 +186,7 @@ export function HomeHeroSection() {
         <div className="dw-fade" />
         <div className="dw-copy">
           <Image src="/images/logo.png" alt="Dr. Well Care" width={135} height={115} priority />
-          <h1>{/new\s*year|pongal/i.test(campaign) ? <>Pongal{' '}<span>Offer</span></> : campaign || 'Our Mattresses'}</h1>
+          <h1>{/new\s*year|pongal/i.test(campaign) ? <>Pongal Offer<strong>40% <span>OFF</span></strong></> : campaign || 'Our Mattresses'}</h1>
           <span className="dw-action">
             Explore All Mattresses <ArrowRight aria-hidden="true" size={18} />
           </span>
