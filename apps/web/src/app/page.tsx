@@ -4,7 +4,6 @@ import { SocialVideos } from '@/components/home/SocialVideos';
 import Image from 'next/image';
 import { ProductListing } from '@/components/ui/ProductListing';
 import { HomeHeroSection } from '@/components/home/HomeHeroSection';
-import { ReviewsMarquee } from '@/components/home/ReviewsMarquee';
 import { Activity, ShieldCheck, Award, CheckCircle2, Heart, Wind } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -16,7 +15,6 @@ export default function Home() {
         <ProductListing showFilters={false} homeCollection />
       </div>
       <SocialVideos />
-      <ReviewsMarquee />
       <section className="py-24 relative z-20 bg-[#0B1A2A]">
         <div className="container mx-auto px-4">
           <motion.div

@@ -341,9 +341,9 @@ function ProductListingContent({
       <section className="mx-auto max-w-[1450px] px-5 sm:px-8 lg:px-14 pt-10 sm:pt-16 pb-14 text-[#0B1A2A]" aria-labelledby="collection-title">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="collection-title" className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">{query ? 'Results for “' + query + '”' : group || 'Shop by comfort'}</h2>
+            <h2 id="collection-title" className="font-heading text-4xl sm:text-5xl font-black tracking-tight">{query ? 'Results for “' + query + '”' : group || 'Shop by comfort'}</h2>
           </div>
-          <select aria-label="Sort mattresses" className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold"
+          <select aria-label="Sort mattresses" className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-base font-bold"
             value={sortBy} onChange={e => setSortBy(e.target.value)}>
             <option value="Best Selling">Featured</option>
             <option>Price: Low to High</option>
@@ -366,18 +366,18 @@ function ProductListingContent({
                 </button>
               </div>
               <div className="flex flex-1 flex-col px-1 pt-5 pb-4">
-                <h3 className="font-heading text-2xl lg:text-3xl font-black"><ModelName name={product.title} /></h3>
-                <p className="mt-1 mb-4 text-base font-semibold leading-6 text-slate-700">{product.feel}</p>
-                <div className="mt-auto border-t border-slate-100 pt-4 flex flex-wrap justify-between gap-2 text-sm font-semibold">
+                <h3 className="font-heading text-3xl lg:text-4xl font-black tracking-tight"><ModelName name={product.title} /></h3>
+                <p className="mt-2 mb-4 text-lg font-semibold leading-snug text-slate-700">{product.feel}</p>
+                <div className="mt-auto border-t border-slate-100 pt-4 flex flex-wrap justify-between gap-2 text-base font-bold">
                   <span>{formatThicknessDisplay(product.thickness)} thick</span>
                   <span className="inline-flex items-center gap-1"><ShieldCheck size={16} className="text-emerald-700" />{product.warranty} yr warranty</span>
                 </div>
                 <div className="flex items-baseline flex-wrap gap-2 my-4">
-                  <span className="text-xs text-slate-600">From</span>
-                  <span className="text-base sm:text-2xl font-black text-[#0B1A2A] leading-tight block">{product.price}</span>
-                  {product.originalPrice > product.priceValue && <del className="text-xs text-slate-500">₹{Number(product.originalPrice).toLocaleString('en-IN')}</del>}
+                  <span className="text-sm font-bold text-slate-600">From</span>
+                  <span className="text-3xl font-black text-[#0B1A2A] tracking-tight leading-tight block">{product.price}</span>
+                  {product.originalPrice > product.priceValue && <del className="text-base font-semibold text-slate-500">₹{Number(product.originalPrice).toLocaleString('en-IN')}</del>}
                 </div>
-                <Link href={`/product/${product.slug}`} className="flex items-center justify-center gap-2 rounded-full bg-[#123449] py-3 text-white font-bold hover:bg-[#09466f]">
+                <Link href={`/product/${product.slug}`} className="flex items-center justify-center gap-2 rounded-2xl bg-[#123449] py-4 text-white text-lg font-extrabold hover:bg-[#09466f]">
                   View details <ArrowRight size={17} />
                 </Link>
               </div>
@@ -592,7 +592,7 @@ function ProductListingContent({
                                     ₹{Number(product.originalPrice).toLocaleString('en-IN')}
                                   </span>
                                 )}
-                                <span className="text-base sm:text-2xl font-black text-[#0B1A2A] leading-tight block">
+                                <span className="text-3xl font-black text-[#0B1A2A] tracking-tight leading-tight block">
                                   {product.price}
                                 </span>
                               </div>

@@ -123,12 +123,12 @@ export function ProductDetails({ product, activeVariant }: { product?: any; acti
       <div className="space-y-14 text-[#123449]">
         <section id="materials" className="scroll-mt-32 grid items-center gap-8 md:grid-cols-2 rounded-3xl bg-[#f5f2ea] p-5 sm:p-10">
           <div>
-            <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight">Inside {model.title}</h2>
-            <p className="mt-3 text-slate-600">From the sleep surface to the base</p>
+            <h2 className="font-heading text-4xl sm:text-5xl font-black tracking-tight">Inside {model.title}</h2>
+            <p className="mt-3 text-lg font-medium text-slate-700">From the sleep surface to the base</p>
             <ol className="mt-6 divide-y divide-[#123449]/15">
               {model.layers.map((layer,index) => (
-                <li key={layer} className="flex items-center gap-5 py-4 font-semibold">
-                  <span className="text-sm text-[#23635d]">0{index+1}</span>{layer}
+                <li key={layer} className="flex items-center gap-4 py-4 text-lg sm:text-xl font-bold">
+                  <span className="text-base text-[#23635d] font-bold">0{index+1}</span>{layer}
                 </li>
               ))}
             </ol>
@@ -143,10 +143,10 @@ export function ProductDetails({ product, activeVariant }: { product?: any; acti
             ['Firmness',product.firmness],
             ['Warranty',(activeVariant?.warranty || product.warranty) + ' years'],
             ['Delivery','Doorstep delivery']
-          ].map(([label,value]) => <div key={label}><dt className="text-sm text-slate-500">{label}</dt><dd className="mt-1 font-semibold">{value}</dd></div>)}
+          ].map(([label,value]) => <div key={label}><dt className="text-base font-semibold text-slate-600">{label}</dt><dd className="mt-1 text-lg sm:text-xl font-extrabold">{value}</dd></div>)}
         </dl>
         {video && <section className="mx-auto max-w-4xl">
-          <h2 className="mb-6 text-3xl font-heading font-semibold">A closer look at {model.title}</h2>
+          <h2 className="mb-6 text-3xl sm:text-4xl font-heading font-black">A closer look at {model.title}</h2>
           {embed ? <iframe src={embed} title={model.title} allowFullScreen className="aspect-video w-full rounded-2xl" />
             : <video src={video} controls playsInline preload="metadata" className="aspect-video w-full rounded-2xl bg-black" />}
         </section>}

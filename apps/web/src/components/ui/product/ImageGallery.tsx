@@ -151,7 +151,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
             {/* In Stock Badge (Top-left) */}
             <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-gray-100 shadow-sm flex items-center gap-2 pointer-events-none z-20">
               <div className="w-2 h-2 rounded-full bg-[#7cb93e]"></div>
-              <span className="text-[10px] font-bold text-[#0B1A2A] tracking-wider uppercase">
+              <span className="text-sm font-extrabold text-[#0B1A2A] tracking-wide uppercase">
                 {badge || 'In Stock'}
               </span>
             </div>
@@ -201,7 +201,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
                   e.stopPropagation();
                   setViewMode('video');
                 }}
-                className="absolute bottom-4 right-4 bg-slate-900/85 hover:bg-slate-900 text-white backdrop-blur-md px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg transition-all hover:scale-105 active:scale-95 border border-white/10 group cursor-pointer z-20"
+                className="absolute bottom-4 right-4 bg-slate-900/85 hover:bg-slate-900 text-white backdrop-blur-md px-4 py-3 rounded-xl text-sm sm:text-base font-extrabold flex items-center gap-2 shadow-lg transition-all hover:scale-105 active:scale-95 border border-white/10 group cursor-pointer z-20"
               >
                 <div className="w-5 h-5 rounded-full bg-[#7cb93e] flex items-center justify-center text-[#0B1A2A]">
                   <Play className="w-3 h-3 fill-current translate-x-0.5" />
@@ -255,7 +255,7 @@ export function ImageGallery({ images, videoUrl, title, badge }: ImageGalleryPro
             <div className="w-8 h-8 rounded-full bg-[#0682E4] flex items-center justify-center mb-1 shadow-md group-hover:scale-110 transition-transform">
               <Play className="w-4 h-4 text-white fill-current translate-x-0.5" />
             </div>
-            <span className="text-[10px] font-extrabold tracking-wider uppercase text-slate-200">
+            <span className="text-sm font-extrabold tracking-wide uppercase text-slate-200">
               Video
             </span>
           </button>
