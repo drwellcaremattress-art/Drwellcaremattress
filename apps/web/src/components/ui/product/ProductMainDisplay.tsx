@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { ImageGallery } from '@/components/ui/product/ImageGallery';
 import { ProductInfo } from '@/components/ui/product/ProductInfo';
+import { productVideoFor } from '@/lib/mattressMedia';
+import { Layers, Play, MessageSquare } from 'lucide-react';
 
 import { ProductDetails } from '@/components/ui/product/ProductDetails';
 
@@ -34,7 +36,7 @@ export function ProductMainDisplay({ product }: ProductMainDisplayProps) {
     ? activeVariant.colors
     : (product.colors || []);
 
-  const currentVideoUrl = activeVariant?.videoUrl || product.videoUrl || null;
+  const currentVideoUrl = productVideoFor(product, activeVariant)?.url || null;
 
   // Derive images for the currently selected thickness variant
   let currentImages = product.images || [];
@@ -82,10 +84,11 @@ export function ProductMainDisplay({ product }: ProductMainDisplayProps) {
         {/* Left: Gallery (7 cols) */}
         <div className="min-w-0 lg:sticky lg:top-7">
           <ImageGallery images={currentImages} videoUrl={currentVideoUrl} title={product.displayName || product.title} badge={activeVariant?.thickness || product.thickness} />
-          {product.displayFeel && <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2.5 text-sm font-semibold text-[#123449]">
-            <a href="#materials" className="underline underline-offset-4">Explore the layers</a>
-            <a href="#customer-reviews" className="underline underline-offset-4">Customer reviews</a>
-          </div>}
+          {product.displayFeel && <nav aria-label="Product information" className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-bold text-[#123449]">
+            <a href="#materials" className="flex items-center justify-center gap-1.5 rounded-lg border border-[#cddfe3] bg-[#f1f6f6] px-2 py-3"><Layers size={17} className="text-[#23635d] shrink-0" /> Inside layers</a>
+            {currentVideoUrl && <a href="#product-video" className="flex items-center justify-center gap-1.5 rounded-lg border border-[#cddfe3] bg-[#f1f6f6] px-2 py-3"><Play size={17} className="text-[#23635d] shrink-0" /> Product video</a>}
+            <a href="#customer-reviews" className="flex items-center justify-center gap-1.5 rounded-lg border border-[#cddfe3] bg-[#f1f6f6] px-2 py-3"><MessageSquare size={17} className="text-[#23635d] shrink-0" /> Reviews</a>
+          </nav>}
         </div>
 
         {/* Right: Info & Purchase (5 cols) */}

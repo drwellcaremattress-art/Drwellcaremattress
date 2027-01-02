@@ -1,6 +1,8 @@
 "use client";
 
 import { modelFor } from '@/lib/storefront';
+import { constructionFor, productVideoFor } from '@/lib/mattressMedia';
+import { getVideoEmbedInfo } from './ImageGallery';
 import { useState } from 'react';
 import Image from 'next/image';
 import { ShieldCheck, Activity, Moon, CircleDot, User, Wind, Leaf, Award, Video, Play } from 'lucide-react';
@@ -116,39 +118,88 @@ export function ProductDetails({ product, activeVariant }: { product?: any; acti
   const layers = getProductLayers(product);
   const model = modelFor(product?.slug);
   if (model) {
-    const video = activeVariant?.videoUrl || product.videoUrl;
-    const embed = video && getYouTubeEmbedUrl(video);
-    const photo = activeVariant?.layersImage || product.layersImage || activeVariant?.images?.[0] || product.images?.[0];
+    const thickness = activeVariant?.thickness || product.thickness || '';
+    const specs = constructionFor(product.slug, thickness);
+    const video = productVideoFor(product, activeVariant);
+    const player = getVideoEmbedInfo(video?.url);
+    const diagram = specs?.diagram;
+    const layerPhoto = activeVariant?.layersImage || product.layersImage;
+    const warranty = activeVariant?.warranty || activeVariant?.warranty_years || product.warranty;
+    const facts = [
+      ['Thickness', thickness],
+      ['Firmness', activeVariant?.firmness || product.firmness],
+      ['Core type', model.group === 'Foam' ? 'HR foam' : 'Pocket spring'],
+      ['Warranty', warranty ? `${warranty} years` : null],
+      ['Trial', '100 days free trial'],
+      ['Delivery', 'Doorstep delivery'],
+    ].filter(([,value]) => Boolean(value));
     return (
-      <div className="space-y-8 sm:space-y-14 text-[#123449]">
-        <section id="materials" className="scroll-mt-24 sm:scroll-mt-32 grid items-center gap-4 sm:gap-8 md:grid-cols-2 rounded-xl sm:rounded-3xl bg-[#f5f2ea] p-4 sm:p-10">
-          <div>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight">Inside {model.title}</h2>
-            <p className="mt-2 text-sm sm:text-base font-medium text-slate-700">From the sleep surface to the base</p>
-            <ol className="mt-3 sm:mt-6 divide-y divide-[#123449]/15">
-              {model.layers.map((layer,index) => (
-                <li key={layer} className="flex items-center gap-3 py-2.5 sm:py-4 text-sm sm:text-lg font-semibold">
-                  <span className="text-sm text-[#23635d] font-semibold">0{index+1}</span>{layer}
-                </li>
-              ))}
-            </ol>
+      <div className="space-y-9 sm:space-y-14 text-[#123449]">
+        <section id="materials" className="scroll-mt-24 sm:scroll-mt-32">
+          <div className="mb-5 sm:mb-7 max-w-3xl">
+            <h2 className="font-heading text-[26px] leading-tight sm:text-4xl font-extrabold tracking-tight">Inside {model.title}</h2>
+            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">{specs?.introduction || model.feel} See what goes into your mattress, from the sleep surface to the base.</p>
           </div>
-          {photo && <div className="relative aspect-square overflow-hidden rounded-2xl bg-white">
-            <Image src={photo} alt={model.title} fill className="object-contain" sizes="(min-width:768px) 44vw, 90vw" />
-          </div>}
+          <div className="grid items-start gap-4 lg:gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+            <figure className="min-w-0 rounded-2xl border border-[#dce6e8] overflow-hidden bg-white">
+              {diagram ? <div className="relative w-full overflow-hidden bg-[#092538]" style={{ aspectRatio: `941 / ${diagram.height}` }}>
+                <Image src={diagram.src} alt={`${model.title} exploded view showing the labelled comfort and support layers`} width={941} height={1672} sizes="(min-width:1024px) 48vw, 94vw" className="absolute left-0 w-full h-auto" style={{ top: `${-diagram.start / diagram.height * 100}%` }} />
+              </div> : layerPhoto ? <div className="relative aspect-[4/3] bg-[#f4f7f7]">
+                <Image src={layerPhoto} alt={`${model.title} mattress construction`} fill sizes="(min-width:1024px) 48vw, 94vw" className="object-contain" />
+              </div> : null}
+              <figcaption className="px-4 sm:px-6 py-3 sm:py-4 text-sm text-slate-600 border-t border-[#dce6e8]">
+                {diagram || layerPhoto ? 'Illustrated layer construction. Fabric colour and layer proportions may vary by variant.' : 'Layer construction is described in the adjoining details.'}
+              </figcaption>
+              <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-[#dce6e8] divide-y sm:divide-y-0 sm:divide-x divide-[#dce6e8] bg-[#f5f8f9]">
+                {specs?.highlights.map(highlight => <span key={highlight} className="flex items-center justify-center gap-2 px-3 py-3 text-center text-xs sm:text-sm font-bold"><ShieldCheck className="w-4 h-4 text-[#538333] shrink-0" />{highlight}</span>)}
+              </div>
+            </figure>
+            <div className="rounded-2xl border border-[#dce6e8] bg-white p-4 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+                <h3 className="font-heading text-lg sm:text-xl font-bold">Layer-by-layer construction</h3>
+                <span className="rounded-full bg-[#eaf3ec] px-3 py-1.5 text-xs sm:text-sm font-bold text-[#37683c]">{thickness}</span>
+              </div>
+              <ol className="divide-y divide-slate-100">
+                {specs?.layers.map((layer,index) => (
+                  <li key={layer.title} className="flex gap-3 py-3.5 sm:py-4">
+                    <span className="flex shrink-0 h-8 w-8 items-center justify-center rounded-full bg-[#eaf4f6] text-[#0f6591] font-bold text-sm">{index+1}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
+                        <h4 className="text-sm sm:text-base font-bold leading-snug">{layer.title}</h4>
+                        {layer.thickness && <span className="shrink-0 text-sm sm:text-base font-extrabold text-[#23635d]">{layer.thickness}</span>}
+                      </div>
+                      <p className="mt-1 text-sm text-slate-600 leading-relaxed">{layer.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              {!specs?.thicknessKnown && <p className="mt-2 text-xs text-slate-600">Layer thicknesses vary with mattress height.</p>}
+              {specs?.thicknessKnown && <p className="mt-2 text-xs text-slate-600">Foam and spring thicknesses are shown above; the cover and felt are finishing layers.</p>}
+            </div>
+          </div>
         </section>
-        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 px-1 sm:px-3">
-          {[
-            ['Thickness',activeVariant?.thickness || product.thickness],
-            ['Firmness',product.firmness],
-            ['Warranty',(activeVariant?.warranty || product.warranty) + ' years'],
-            ['Delivery','Doorstep delivery']
-          ].map(([label,value]) => <div key={label}><dt className="text-xs sm:text-sm font-medium text-slate-600">{label}</dt><dd className="mt-1 text-sm sm:text-lg font-semibold">{value}</dd></div>)}
-        </dl>
-        {video && <section className="mx-auto max-w-4xl">
-          <h2 className="mb-3 sm:mb-6 text-xl sm:text-3xl font-heading font-bold">A closer look at {model.title}</h2>
-          {embed ? <iframe src={embed} title={model.title} allowFullScreen className="aspect-video w-full rounded-2xl" />
-            : <video src={video} controls playsInline preload="metadata" className="aspect-video w-full rounded-2xl bg-black" />}
+
+        <section id="product-specifications" className="scroll-mt-24 sm:scroll-mt-32">
+          <h2 className="mb-4 sm:mb-6 text-xl sm:text-3xl font-heading font-extrabold tracking-tight">Product specifications</h2>
+          <dl className="grid grid-cols-2 md:grid-cols-3 rounded-2xl border border-[#dce6e8] overflow-hidden bg-[#f5f8f9]">
+            {facts.map(([label,value]) => <div key={label} className="px-4 py-4 sm:px-6 sm:py-6 border-b border-r border-[#dce6e8] min-w-0">
+              <dt className="text-xs sm:text-sm font-medium text-slate-600">{label}</dt>
+              <dd className={`mt-1.5 text-sm sm:text-lg font-bold break-words ${label === 'Warranty' ? 'text-[#387442]' : 'text-[#123449]'}`}>{value}</dd>
+            </div>)}
+          </dl>
+        </section>
+
+        {video && <section id="product-video" className="scroll-mt-24 sm:scroll-mt-32 grid items-center gap-4 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] rounded-2xl bg-[#f1f6f6] border border-[#dce6e8] p-4 sm:p-8">
+          <div>
+            <div className="flex items-center gap-2 text-[#23635d] font-bold text-sm"><Video size={18} /> Product video</div>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-heading font-extrabold tracking-tight">See {model.title} up close</h2>
+            <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">{video.reference ? `Watch our ${video.reference} to see how the individual layers come together. The selected thickness may use different layer depths.` : 'Watch the mattress video for a closer look at its design and finish.'}</p>
+          </div>
+          <div className="relative aspect-video w-full bg-[#102b3d] overflow-hidden rounded-xl">
+            {player.type === 'youtube' || player.type === 'vimeo' || player.type === 'iframe'
+              ? <iframe src={player.embedUrl!.replace('autoplay=1','autoplay=0')} title={`${model.title} product video`} loading="lazy" allowFullScreen allow="encrypted-media; picture-in-picture" className="h-full w-full border-0" />
+              : <video key={video.url} src={video.url} controls playsInline preload="metadata" aria-label={`${model.title} product video`} className="h-full w-full object-contain" />}
+          </div>
         </section>}
         <div id="customer-reviews" className="scroll-mt-32"><ReviewSection productName={model.title} productSlug={product.slug} productCategory={product.category} /></div>
       </div>
