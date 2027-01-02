@@ -29,8 +29,17 @@ export default async function ProductPage({ params }: PageProps) {
 
   try {
     await connectDB();
-    dbProduct = await ProductModel.findOne({ slug }).lean();
-    allDbProducts = await ProductModel.find({ status: 'active' }).lean();
+    // Fetch the selected mattress and the fields used for variants and related cards together.
+    const [selected, related] = await Promise.allSettled([
+      ProductModel.findOne({ slug }).lean().exec(),
+      ProductModel.find({ status: 'active' })
+        .select('slug name images videoUrl colors thickness price originalPrice sqftPrice layersImage warranty_years warranty variants.thickness_cm variants.price variants.mrp')
+        .lean().exec(),
+    ]);
+    if (selected.status === 'rejected') throw selected.reason;
+    dbProduct = selected.value;
+    if (related.status === 'fulfilled') allDbProducts = related.value;
+    else console.error('Related mattress lookup failed:', related.reason);
   } catch (err) {
     console.error("Error fetching product from DB:", err);
   }
