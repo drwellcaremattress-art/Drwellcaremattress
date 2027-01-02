@@ -243,11 +243,11 @@ export function ProductInfo({
       <div className="flex flex-col gap-5">
 
         <header className="text-[#123449]">
-          <div className="flex flex-wrap items-center gap-2 text-sm sm:text-[15px] font-semibold text-[#23635d]">
-            <ShieldCheck size={19} /> {displayWarranty} year warranty
+          <div className="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-[#23635d]">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#edf5e8] px-2.5 py-1.5 font-extrabold text-[15px] sm:text-lg leading-tight text-[#315b24]"><ShieldCheck size={20} className="shrink-0" aria-hidden="true" />{displayWarranty} year warranty</span>
             <span className="text-slate-300">·</span> {selectedThickness}
           </div>
-          <h1 className="mt-2.5 font-heading text-[clamp(1.9rem,2.7vw,2.65rem)] leading-[1.12] font-bold tracking-[-.035em] break-words">
+          <h1 className="mt-2.5 font-heading text-[clamp(1.9rem,2.7vw,2.65rem)] leading-[1.12] font-extrabold tracking-[-.035em] break-words">
             <ModelName name={product.displayName || product.title} />
           </h1>
           <p className="mt-2 text-base font-medium leading-relaxed text-slate-700">{product.displayFeel || activeVariant?.subtitle || product.subtitle}</p>

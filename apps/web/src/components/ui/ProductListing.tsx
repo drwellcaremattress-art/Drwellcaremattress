@@ -366,11 +366,11 @@ function ProductListingContent({
                 </button>
               </div>
               <div className="flex flex-1 flex-col p-2.5 sm:px-1 sm:pt-5 sm:pb-4">
-                <h3 className="font-heading text-[16px] leading-tight sm:text-2xl lg:text-[26px] font-bold tracking-tight"><ModelName name={product.title} /></h3>
+                <h3 className="font-heading text-[16px] leading-tight sm:text-2xl lg:text-[26px] font-extrabold tracking-tight"><ModelName name={product.title} /></h3>
                 <p className="mt-1.5 mb-2 sm:mb-4 text-[12px] sm:text-base font-medium leading-snug text-slate-700 line-clamp-2 sm:line-clamp-none">{product.feel}</p>
                 <div className="mt-auto border-t border-slate-100 pt-2 sm:pt-4 flex flex-col sm:flex-row sm:flex-wrap justify-between gap-1 sm:gap-2 text-[11px] sm:text-sm font-semibold">
                   <span>{formatThicknessDisplay(product.thickness)} thick</span>
-                  <span className="inline-flex items-center gap-1"><ShieldCheck size={16} className="text-emerald-700" />{product.warranty} yr warranty</span>
+                  <span className="inline-flex w-fit items-center gap-1 rounded-md bg-[#edf5e8] px-1.5 py-1 sm:px-2.5 text-[12px] sm:text-base font-extrabold leading-tight text-[#315b24]"><ShieldCheck size={17} className="shrink-0 text-[#52851a]" aria-hidden="true" />{product.warranty} yr warranty</span>
                 </div>
                 <div className="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5 my-2.5 sm:my-4">
                   <span className="text-[11px] sm:text-sm font-medium text-slate-600">From</span>

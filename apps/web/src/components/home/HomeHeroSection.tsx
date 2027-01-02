@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Truck, CalendarCheck, Play, Pause, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, Truck, CalendarCheck, ListChecks } from 'lucide-react';
 
 export interface HeroSlide {
   image: string;
@@ -41,19 +41,6 @@ export interface LiveOfferData {
 
 const DEFAULT_OFFER: LiveOfferData = { title: 'Pongal Offer' };
 
-import { range } from '@/lib/storefront';
-import { ModelName } from '@/components/ui/ModelName';
-
-const slides = [
-  ['mona-lite','v1797848310/file_ula9uj.png'],
-  ['ecolatex-6','v1797855006/file_glavlq.png'],
-  ['memory-dump-6','v1797860149/file_uooeav.png'],
-  ['luxoria','v1797855772/file_x87spb.png'],
-  ['luxoria-latex','v1797855805/file_o4ythz.png']
-].map(([slug,path], index) => ({
-  ...range[index], slug, image: 'https://res.cloudinary.com/m1dy2af4/image/upload/' + path
-}));
-
 export function HomeHeroSection() {
   const [offer, setOffer] = useState<LiveOfferData>(DEFAULT_OFFER);
   // Instantly load from localStorage if available to prevent flash of old content on refresh
@@ -88,88 +75,57 @@ export function HomeHeroSection() {
   const campaign = offer.festiveBadgeTitle || offer.title || 'Pongal Offer';
   const seasonal = /new\s*year|pongal/i.test(campaign);
   const campaignDiscount = offer.festiveDiscount || offer.discountPercentage || (seasonal ? 40 : 0);
-  const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const startX = React.useRef<number | null>(null);
-  useEffect(() => {
-    setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }, []);
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => {
-      if (!document.hidden) setActive(i => (i + 1) % slides.length);
-    }, 5500);
-    return () => window.clearInterval(timer);
-  }, [playing]);
-  const choose = (index: number) => {
-    setActive((index + slides.length) % slides.length);
-    setPlaying(false);
-  };
-  const current = slides[active];
   return (
-    <section className="pt-[76px] sm:pt-[100px] text-[#102f42] bg-white" aria-label="Featured mattresses" aria-roledescription="carousel">
-      <div className="max-w-[1650px] mx-auto px-3 sm:px-6 lg:px-9">
-        <div className="grid overflow-hidden rounded-xl md:rounded-2xl border border-[#e4e5df] bg-[#f6f5ee] md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <div className="relative isolate aspect-[16/10] sm:aspect-[2/1] md:aspect-auto md:min-h-[330px] lg:min-h-[400px] xl:min-h-[440px] overflow-hidden bg-[#dfded4] touch-pan-y"
-            onTouchStart={e => { startX.current = e.touches[0].clientX; }}
-            onTouchEnd={e => {
-              const dx = startX.current === null ? 0 : e.changedTouches[0].clientX - startX.current;
-              startX.current = null;
-              if (Math.abs(dx) > 50) choose(active + (dx < 0 ? 1 : -1));
-            }}>
-            <Link href={'/product/' + current.slug} aria-label={'View ' + current.title} className="absolute inset-0">
-              {slides.map((slide,i) => <Image key={slide.slug} src={slide.image} fill
-                alt={i === active ? slide.title + ' mattress in a bedroom' : ''} sizes="(min-width:768px) 62vw, 100vw"
-                priority={i === 0} className={'object-cover object-center motion-safe:transition-opacity motion-safe:duration-700 ' + (i === active ? 'opacity-100' : 'opacity-0')} />)}
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-            </Link>
-            <Link href={'/product/' + current.slug} className="md:hidden absolute left-3 top-3 bg-white/95 rounded-md px-3 py-1.5 text-sm font-semibold text-[#123449] shadow-sm"><ModelName name={current.title} /></Link>
-            <div className="absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-2 backdrop-blur-sm" aria-label="Choose mattress slide">
-                {slides.map((slide,i) => <button type="button" key={slide.slug} aria-label={'Show ' + slide.title} aria-pressed={i === active}
-                  onClick={() => choose(i)} className={'rounded-full h-2 transition-all ' + (i === active ? 'w-6 bg-white' : 'w-2 bg-white/60 hover:bg-white')} />)}
-              </div>
-              <div className="flex items-center gap-1.5">
-                <button type="button" aria-label="Previous mattress" onClick={() => choose(active-1)} className="w-9 h-9 rounded-full bg-white/95 text-[#123449] grid place-items-center hover:bg-[#e6f1d9]"><ChevronLeft size={19} /></button>
-                <button type="button" aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} onClick={() => setPlaying(!playing)} className="w-9 h-9 rounded-full bg-white/95 text-[#123449] grid place-items-center hover:bg-[#e6f1d9]">
-                  {playing ? <Pause size={16} /> : <Play size={16} />}
-                </button>
-                <button type="button" aria-label="Next mattress" onClick={() => choose(active+1)} className="w-9 h-9 rounded-full bg-white/95 text-[#123449] grid place-items-center hover:bg-[#e6f1d9]"><ChevronRight size={19} /></button>
-              </div>
+    <section className="pt-[76px] sm:pt-[100px] bg-white text-[#123449]" aria-label="Dr. Well Care sleep campaign">
+      <div className="mx-auto max-w-[1650px] px-3 sm:px-6 lg:px-9">
+        <div className="relative isolate overflow-hidden rounded-xl sm:rounded-2xl bg-[#f4eadc] min-h-[292px] sm:min-h-[330px] md:min-h-[370px] lg:min-h-[405px] xl:min-h-[435px] flex items-center border border-[#e5ded2]">
+          <div className="absolute inset-y-0 right-0 w-[66%] md:w-full -z-20">
+            <Image
+              src="/images/sleep-campaign.webp"
+              alt="A woman enjoying a peaceful morning in soft linens"
+              fill priority sizes="(min-width:768px) 100vw, 66vw"
+              className="object-cover object-[82%_42%] md:object-[center_10%]"
+            />
+          </div>
+          <div aria-hidden="true" className="absolute inset-0 -z-10 md:hidden" style={{background:'linear-gradient(90deg,#f4eadc 0%,#f4eadc 27%,rgba(244,234,220,.95) 40%,rgba(244,234,220,.60) 53%,rgba(244,234,220,0) 75%)'}} />
+          <div aria-hidden="true" className="hidden md:block absolute inset-0 -z-10" style={{background:'linear-gradient(90deg,rgba(248,241,231,.98) 0%,rgba(248,241,231,.88) 24%,rgba(248,241,231,.32) 46%,rgba(248,241,231,0) 63%)'}} />
+          <div className="relative w-[75%] sm:w-[62%] md:w-[55%] xl:w-[48%] px-4 py-5 sm:px-8 sm:py-9 lg:pl-14 xl:pl-20">
+            {offer.isActive !== false && (
+              <p className="mb-2.5 md:mb-4 inline-flex items-center gap-1.5 rounded-full bg-[#e5eed9] border border-[#d6e5ca] px-3 py-1 text-[11px] sm:text-sm font-bold text-[#385f24]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#52851a]" aria-hidden="true" />
+                {seasonal ? 'Pongal Offer' : campaign}
+              </p>
+            )}
+            <h1 className="font-heading font-bold text-[clamp(1.75rem,3.2vw,2.75rem)] leading-[1.12] tracking-[-.035em] text-[#102e42]">
+              Rest well.<br /><span className="text-[#006eaf]">Live well.</span>
+            </h1>
+            {offer.isActive !== false && campaignDiscount > 0 ? (
+              <p className="mt-3 sm:mt-4 font-heading text-[clamp(1.15rem,2vw,1.9rem)] leading-tight font-extrabold text-[#416d25]">Up to {campaignDiscount}% off</p>
+            ) : (
+              <p className="mt-3 sm:mt-4 text-sm sm:text-lg font-semibold text-[#416d25]">Direct from our factory.</p>
+            )}
+            <p className="hidden md:block mt-2 text-base font-medium text-[#304954] max-w-sm">Discover premium sleep comfort, direct from our factory.</p>
+            <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
+              <a href="#product-listing-section" className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#123449] px-3.5 py-2.5 sm:px-5 sm:py-3 font-bold text-white text-[13px] sm:text-base hover:bg-[#006eaf] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#006eaf]">
+                Shop mattresses <ArrowRight size={17} aria-hidden="true" />
+              </a>
+              <Link href="/quiz" className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#123449] bg-white/75 px-3.5 py-2.5 sm:px-5 sm:py-3 font-bold text-[#123449] text-[13px] sm:text-base hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#006eaf]">
+                <ListChecks size={17} aria-hidden="true" /> Find My Mattress
+              </Link>
             </div>
           </div>
-          <div className="relative flex flex-col justify-center items-start px-4 py-4 sm:px-8 sm:py-8 lg:px-10 xl:px-14">
-            {offer.isActive !== false && <div className="mb-2 md:mb-4 inline-flex items-center gap-2 rounded-md bg-[#e5eed9] px-2.5 py-1 text-xs sm:text-sm font-semibold text-[#315622]">
-              <span className="h-2 w-2 rounded-full bg-[#7cb93e]" aria-hidden="true" />
-              {seasonal ? 'Pongal Offer' : campaign}
-            </div>}
-            <h1 className="font-heading text-[clamp(1.45rem,3vw,2.65rem)] font-bold tracking-[-.035em] leading-[1.13] text-[#123449]">
-              {offer.isActive !== false && campaignDiscount > 0 ? <><span className="hidden md:inline">Sleep better.<br /></span><span className="text-[#006eaf]">Up to {campaignDiscount}% off.</span></> : <>Sleep better.<br /><span className="text-[#006eaf]">Wake up refreshed.</span></>}
-            </h1>
-            <p className="hidden md:block mt-3 max-w-sm text-[15px] sm:text-base leading-relaxed text-[#49606a]">Premium comfort, direct from our factory. Find the mattress that suits your sleep.</p>
-            <a href="#product-listing-section" className="mt-3 md:mt-5 inline-flex items-center justify-center rounded-lg bg-[#123449] text-white px-4 py-2.5 md:px-5 md:py-3 gap-2 text-sm sm:text-base font-semibold hover:bg-[#006eaf] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#006eaf]">Shop mattresses <ArrowRight size={18} /></a>
-            <Link href={'/product/' + current.slug} aria-live={playing ? 'off' : 'polite'} className="hidden md:flex mt-5 pt-4 sm:mt-7 sm:pt-5 border-t border-[#d8ded4] w-full items-center justify-between gap-3 group">
-              <div className="min-w-0">
-                <p className="font-heading text-lg sm:text-xl font-bold tracking-tight"><ModelName name={current.title} /></p>
-                <p className="mt-0.5 text-sm text-[#49606a]">{current.feel}</p>
-              </div>
-              <span className="shrink-0 flex items-center gap-1 text-sm font-semibold text-[#006eaf] group-hover:underline">View <ArrowRight size={16} /></span>
-            </Link>
-          </div>
-        </div>
-        <div className="hidden md:grid md:grid-cols-5 gap-2 md:gap-3 py-3 sm:py-4 overflow-x-auto snap-x snap-mandatory hide-scrollbar" aria-label="Choose featured mattress">
-          {slides.map((slide,i) => <button key={slide.slug} type="button" onClick={() => choose(i)} aria-pressed={i === active}
-            className={'snap-start shrink-0 min-w-[136px] md:min-w-0 flex items-center justify-start gap-2.5 p-2 rounded-lg border text-sm lg:text-[15px] font-semibold text-left transition-colors ' + (i === active ? 'bg-[#eef6fa] border-[#0873b7] text-[#006eaf]' : 'bg-white border-[#e1e8e9] text-[#123449] hover:border-[#7cb93e]')}>
-            <Image src={slide.image} width={68} height={52} sizes="68px" className="w-12 h-10 lg:w-14 lg:h-11 rounded-md object-cover shrink-0" alt="" />
-            <span className="leading-snug">{slide.title}</span>
-          </button>)}
         </div>
       </div>
-      <div className="mt-3 md:mt-0 bg-[#f1f6ed] border-y border-[#dee9d8]">
-        <div className="max-w-[1200px] mx-auto flex items-center justify-center flex-wrap gap-x-4 gap-y-2 sm:gap-x-12 px-2 py-3 text-[12px] sm:text-base text-[#123449] font-semibold">
-          <span className="flex items-center gap-2"><CalendarCheck className="text-[#52851a]" size={23} />100 Days Free Trial</span>
-          <span className="hidden sm:block h-6 border-l border-[#d0dfcd]" aria-hidden="true" />
-          <span className="flex items-center gap-2"><Truck className="text-[#006eaf]" size={23} />Doorstep Delivery</span>
+      <div className="mt-3 sm:mt-4 bg-[#eef5e9] border-y border-[#dee9d8]">
+        <div className="max-w-[1000px] mx-auto grid grid-cols-2 divide-x divide-[#d0dfcd] py-3 sm:py-4 text-[#123449]">
+          <div className="flex items-center justify-center gap-2 sm:gap-3 px-2">
+            <CalendarCheck className="shrink-0 text-[#52851a] w-5 h-5 sm:w-7 sm:h-7" aria-hidden="true" />
+            <span className="text-[13px] sm:text-lg font-extrabold leading-snug">100 Days Free Trial</span>
+          </div>
+          <div className="flex items-center justify-center gap-2 sm:gap-3 px-2">
+            <Truck className="shrink-0 text-[#006eaf] w-5 h-5 sm:w-7 sm:h-7" aria-hidden="true" />
+            <span className="text-[13px] sm:text-lg font-extrabold leading-snug">Doorstep Delivery</span>
+          </div>
         </div>
       </div>
     </section>
