@@ -1,4 +1,5 @@
-import { Instagram, Facebook, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { Facebook, Instagram } from '@/components/ui/SocialIcons';
 
 const reels = ['DhnNwEOsgnG', 'DhiMiexPUib', 'DhVTnZZujeO'];
 

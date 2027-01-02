@@ -1,6 +1,6 @@
 "use client";
 
-import { Facebook, Instagram } from 'lucide-react';
+import { Facebook, Instagram } from '@/components/ui/SocialIcons';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
