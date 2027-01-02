@@ -366,8 +366,8 @@ function ProductListingContent({
                 </button>
               </div>
               <div className="flex flex-1 flex-col px-1 pt-5 pb-4">
-                <h3 className="font-heading text-2xl font-black"><ModelName name={product.title} /></h3>
-                <p className="mt-1 mb-4 text-sm leading-6 text-slate-600">{product.feel}</p>
+                <h3 className="font-heading text-2xl lg:text-3xl font-black"><ModelName name={product.title} /></h3>
+                <p className="mt-1 mb-4 text-base font-semibold leading-6 text-slate-700">{product.feel}</p>
                 <div className="mt-auto border-t border-slate-100 pt-4 flex flex-wrap justify-between gap-2 text-sm font-semibold">
                   <span>{formatThicknessDisplay(product.thickness)} thick</span>
                   <span className="inline-flex items-center gap-1"><ShieldCheck size={16} className="text-emerald-700" />{product.warranty} yr warranty</span>

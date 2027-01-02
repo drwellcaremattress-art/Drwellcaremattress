@@ -11,7 +11,7 @@ import { Providers } from "@/components/Providers";
 // Load fonts matching blueprint
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const workSans = Work_Sans({ subsets: ["latin"], variable: "--font-work-sans" });
-const poppins = Poppins({ weight: ["400", "500", "600", "700"], subsets: ["latin"], variable: "--font-poppins" });
+const poppins = Poppins({ weight: ["400", "500", "600", "700", "800", "900"], subsets: ["latin"], variable: "--font-poppins" });
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 
 export const metadata: Metadata = {

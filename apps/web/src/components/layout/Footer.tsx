@@ -1,5 +1,6 @@
 "use client";
 
+import { Facebook, Instagram } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -51,8 +52,13 @@ export function Footer() {
                 />
               </Link>
               <p className="text-[#a7c4c5] text-sm sm:text-base leading-snug mt-3 max-w-md font-normal">
-                Orthopaedic & Wellness Mattress D2C Platform. Say No To Back Pain.
+                Dr. Well Care Orthopaedic Mattress
               </p>
+            </div>
+
+            <div className="flex gap-5 text-white font-bold text-sm">
+              <a href="https://www.instagram.com/dr.well_care_mattress/" target="_blank" rel="noopener noreferrer" className="inline-flex gap-2 items-center hover:underline"><Instagram size={18} /> Instagram</a>
+              <a href="https://www.facebook.com/61575717764782/" target="_blank" rel="noopener noreferrer" className="inline-flex gap-2 items-center hover:underline"><Facebook size={18} /> Facebook</a>
             </div>
 
             {/* Address, Phone & Email info */}

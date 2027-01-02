@@ -1,5 +1,6 @@
 "use client";
 
+import { SocialVideos } from '@/components/home/SocialVideos';
 import Image from 'next/image';
 import { ProductListing } from '@/components/ui/ProductListing';
 import { HomeHeroSection } from '@/components/home/HomeHeroSection';
@@ -14,6 +15,7 @@ export default function Home() {
       <div id="product-listing-section" className="scroll-mt-28">
         <ProductListing showFilters={false} homeCollection />
       </div>
+      <SocialVideos />
       <ReviewsMarquee />
       <section className="py-24 relative z-20 bg-[#0B1A2A]">
         <div className="container mx-auto px-4">
