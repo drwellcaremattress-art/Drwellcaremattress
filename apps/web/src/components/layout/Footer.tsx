@@ -101,11 +101,11 @@ export function Footer() {
                 </h3>
                 <ul className="space-y-2.5 text-[#a7c4c5] text-sm font-medium">
                   <li>
-                    <Link href="/collections?type=Bonded+Series" className="hover:text-white transition-colors flex items-center gap-2.5 group">
+                    <Link href="/collections?type=Pocket+Spring" className="hover:text-white transition-colors flex items-center gap-2.5 group">
                       <div className="w-6 h-6 rounded-md bg-[#0682E4]/20 flex items-center justify-center text-[#0682E4] group-hover:bg-[#0682E4] group-hover:text-white transition-colors">
                         <ShieldCheck className="w-3.5 h-3.5" />
                       </div>
-                      <span>Bonded Series (80kg+)</span>
+                      <span>Pocket Spring</span>
                     </Link>
                   </li>
                   <li>

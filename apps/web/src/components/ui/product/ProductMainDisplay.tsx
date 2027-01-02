@@ -71,15 +71,15 @@ export function ProductMainDisplay({ product }: ProductMainDisplayProps) {
   };
 
   return (
-    <div className="flex flex-col gap-16 lg:gap-20">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <div className="flex flex-col gap-10 lg:gap-14">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
         {/* Left: Gallery (7 cols) */}
-        <div className="lg:col-span-7">
-          <ImageGallery images={currentImages} videoUrl={currentVideoUrl} title={product.title} badge="LUXURY" />
+        <div className="min-w-0 lg:col-span-7 lg:sticky lg:top-28">
+          <ImageGallery images={currentImages} videoUrl={currentVideoUrl} title={product.displayName || product.title} badge={activeVariant?.thickness || product.thickness} />
         </div>
 
         {/* Right: Info & Purchase (5 cols) */}
-        <div className="lg:col-span-5 sticky top-28 z-30">
+        <div className="min-w-0 lg:col-span-5 lg:rounded-3xl lg:bg-[#f7f8f6] lg:p-7">
           <ProductInfo 
             product={{
               ...product,
@@ -93,7 +93,7 @@ export function ProductMainDisplay({ product }: ProductMainDisplayProps) {
         </div>
       </div>
 
-      <hr className="my-6 border-gray-100" />
+
 
       {/* Bottom Section: Product Details & Specs, updating dynamically with selected thickness */}
       <ProductDetails product={product} activeVariant={activeVariant} />

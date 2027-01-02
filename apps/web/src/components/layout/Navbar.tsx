@@ -1,5 +1,6 @@
 "use client";
 
+import { featured } from '@/lib/storefront';
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -28,13 +29,7 @@ export function Navbar() {
   const matchingProducts = useMemo(() => {
     if (!searchQuery.trim()) return [];
     const query = searchQuery.trim().toLowerCase();
-    return getDeduplicatedCatalog().filter(p =>
-      p.title.toLowerCase().includes(query) ||
-      p.subtitle.toLowerCase().includes(query) ||
-      p.description.toLowerCase().includes(query) ||
-      (p.badge && p.badge.toLowerCase().includes(query)) ||
-      (p.thickness && p.thickness.toLowerCase().includes(query))
-    ).slice(0, 6);
+    return featured(getDeduplicatedCatalog(), query);
   }, [searchQuery]);
 
   if (pathname === '/login') return null;
@@ -78,8 +73,8 @@ export function Navbar() {
               Luxury HR Series
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#6CB50E] group-hover:w-full transition-all duration-300"></span>
             </Link>
-            <Link href="/collections?type=Bonded+Series" className="hover:text-[#0682E4] transition-colors relative group text-[#0682E4] font-bold flex items-center gap-1 bg-[#0682E4]/10 px-3 py-1.5 rounded-full border border-[#0682E4]/30">
-              Bonded Series
+            <Link href="/collections?type=Pocket+Spring" className="hover:text-[#0682E4] transition-colors relative group text-[#0682E4] font-bold flex items-center gap-1 bg-[#0682E4]/10 px-3 py-1.5 rounded-full border border-[#0682E4]/30">
+              Pocket Spring
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0682E4] group-hover:w-full transition-all duration-300"></span>
             </Link>
             <Link href="/faq" className="hover:text-[#6CB50E] transition-colors relative group">
@@ -176,7 +171,7 @@ export function Navbar() {
                   {matchingProducts.length === 0 ? (
                     <div className="py-10 text-center text-sm text-gray-500 font-medium bg-gray-50/80 rounded-2xl border border-dashed border-gray-200">
                       No mattresses or sleep products found matching "{searchQuery}".
-                      <div className="mt-2 text-xs text-gray-400">Try searching for "Ortho", "Latex", "Memory Foam", or "Bonded".</div>
+                      <div className="mt-2 text-xs text-gray-400">Try searching for "Ortho", "Latex", "Memory Foam", or "Pocket Spring".</div>
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[420px] overflow-y-auto pr-1">
@@ -255,8 +250,8 @@ export function Navbar() {
                   <span>Luxury HR Series</span>
                   <span className="text-[10px] bg-[#6CB50E] text-white font-bold px-2 py-0.5 rounded">Flagship</span>
                 </Link>
-                <Link href="/collections?type=Bonded+Series" className="px-6 py-3 bg-[#0682E4]/10 text-[#0682E4] font-bold mx-6 my-1 rounded-xl hover:bg-[#0682E4]/20 transition-colors flex items-center justify-between border border-[#0682E4]/30" onClick={() => setIsMobileMenuOpen(false)}>
-                  <span>Bonded Series</span>
+                <Link href="/collections?type=Pocket+Spring" className="px-6 py-3 bg-[#0682E4]/10 text-[#0682E4] font-bold mx-6 my-1 rounded-xl hover:bg-[#0682E4]/20 transition-colors flex items-center justify-between border border-[#0682E4]/30" onClick={() => setIsMobileMenuOpen(false)}>
+                  <span>Pocket Spring</span>
                   <span className="text-[10px] bg-[#0682E4] text-white font-bold px-2 py-0.5 rounded">80kg+ Support</span>
                 </Link>
                 <Link href="/faq" className="px-6 py-4 hover:bg-gray-50 hover:text-[#6CB50E] transition-colors" onClick={() => setIsMobileMenuOpen(false)}>FAQ</Link>

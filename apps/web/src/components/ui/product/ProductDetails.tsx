@@ -1,5 +1,6 @@
 "use client";
 
+import { modelFor } from '@/lib/storefront';
 import { useState } from 'react';
 import Image from 'next/image';
 import { ShieldCheck, Activity, Moon, CircleDot, User, Wind, Leaf, Award, Video, Play } from 'lucide-react';
@@ -113,6 +114,46 @@ export function ProductDetails({ product, activeVariant }: { product?: any; acti
   };
 
   const layers = getProductLayers(product);
+  const model = modelFor(product?.slug);
+  if (model) {
+    const video = activeVariant?.videoUrl || product.videoUrl;
+    const embed = video && getYouTubeEmbedUrl(video);
+    const photo = activeVariant?.layersImage || product.layersImage || activeVariant?.images?.[0] || product.images?.[0];
+    return (
+      <div className="space-y-14 text-[#123449]">
+        <section className="grid items-center gap-8 md:grid-cols-2 rounded-3xl bg-[#f5f2ea] p-5 sm:p-10">
+          <div>
+            <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight">Inside {model.title}</h2>
+            <p className="mt-3 text-slate-600">From the sleep surface to the base</p>
+            <ol className="mt-6 divide-y divide-[#123449]/15">
+              {model.layers.map((layer,index) => (
+                <li key={layer} className="flex items-center gap-5 py-4 font-semibold">
+                  <span className="text-sm text-[#23635d]">0{index+1}</span>{layer}
+                </li>
+              ))}
+            </ol>
+          </div>
+          {photo && <div className="relative aspect-square overflow-hidden rounded-2xl bg-white">
+            <Image src={photo} alt={model.title} fill className="object-contain" sizes="(min-width:768px) 44vw, 90vw" />
+          </div>}
+        </section>
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-6 px-3">
+          {[
+            ['Thickness',activeVariant?.thickness || product.thickness],
+            ['Firmness',product.firmness],
+            ['Warranty',(activeVariant?.warranty || product.warranty) + ' years'],
+            ['Delivery','Doorstep delivery']
+          ].map(([label,value]) => <div key={label}><dt className="text-sm text-slate-500">{label}</dt><dd className="mt-1 font-semibold">{value}</dd></div>)}
+        </dl>
+        {video && <section className="mx-auto max-w-4xl">
+          <h2 className="mb-6 text-3xl font-heading font-semibold">A closer look at {model.title}</h2>
+          {embed ? <iframe src={embed} title={model.title} allowFullScreen className="aspect-video w-full rounded-2xl" />
+            : <video src={video} controls playsInline preload="metadata" className="aspect-video w-full rounded-2xl bg-black" />}
+        </section>}
+        <ReviewSection productName={model.title} productSlug={product.slug} productCategory={product.category} />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-16 lg:gap-24">

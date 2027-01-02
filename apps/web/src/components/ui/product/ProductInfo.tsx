@@ -241,85 +241,34 @@ export function ProductInfo({
     <>
       <div className="flex flex-col gap-6">
 
-        {/* Header Info & Badge */}
-        <div className="flex justify-between items-start gap-4">
-          <div className="flex flex-col gap-5">
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="bg-[#0B1A2A] text-white text-[10px] font-bold px-2.5 py-1 rounded-full tracking-wider uppercase">{product.badge || 'Best Seller'}</span>
-                <div className="flex items-center gap-1 bg-[#f8f9fa] px-2.5 py-1 rounded-full border border-gray-100">
-                  <Star className="w-3.5 h-3.5 fill-[#F5A623] text-[#F5A623]" />
-                  <span className="text-xs font-bold text-[#0B1A2A]">{product.rating || 4.8}</span>
-                  <span className="text-xs text-[#64748b]">({(product.reviews || 1240).toLocaleString('en-IN')} reviews)</span>
-                </div>
-                <div className="inline-flex items-center gap-1.5 bg-blue-50/90 text-[#0682E4] px-2.5 py-1 rounded-full border border-blue-100 text-xs font-extrabold shadow-2xs">
-                  <Eye className="w-3.5 h-3.5 text-[#0682E4]" />
-                  <span>{liveViewCount.toLocaleString('en-IN')} views</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse ml-0.5" title="Live Unique Views" />
-                </div>
-              </div>
-
-              <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#0B1A2A] via-[#0682E4] to-[#7cb93e] leading-tight mb-2 drop-shadow-sm filter">
-                {product.title}
-              </h1>
-              <p className="text-[#5B6B7B] text-sm sm:text-base font-medium">
-                {activeVariant ? activeVariant.subtitle : product.subtitle}
-              </p>
-            </div>
-
-            {/* Pricing — updates with selected sub-size */}
-            <div>
-              <div className="flex items-end gap-3 mb-1">
-                <span className="font-heading text-3xl font-bold text-[#7cb93e]">
-                  ₹{displayPrice.toLocaleString('en-IN')}
-                </span>
-                <span className="text-lg text-[#94a3b8] font-medium line-through mb-1">
-                  ₹{displayOriginalPrice.toLocaleString('en-IN')}
-                </span>
-              </div>
-              {selectedSubSize && (
-                <p className="text-xs text-[#64748b] mb-1">
-                  Size: <span className="font-semibold text-[#0B1A2A]">{selectedSubSize.dim}</span>
-                  {' '}({selectedSubSize.sqft} sq.ft)
-                </p>
-              )}
-              <div className="flex flex-wrap items-center gap-2.5 mt-1.5">
-                <span className="text-xs font-bold text-green-700 bg-green-50 px-2.5 py-1 rounded-lg border border-green-200/60 inline-flex items-center">
-                  You save ₹{(displayOriginalPrice - displayPrice).toLocaleString('en-IN', {maximumFractionDigits: 0})} ({(100 - (displayPrice / displayOriginalPrice) * 100).toFixed(0)}% OFF)
-                </span>
-                <span className="text-xs font-extrabold text-[#0682E4] bg-[#0682E4]/10 px-3 py-1 rounded-lg border border-[#0682E4]/20 inline-flex items-center gap-1.5 shadow-2xs">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#0682E4]" />
-                  Rate: ₹{rate}/Sq.Ft
-                </span>
-              </div>
-            </div>
+        <header className="text-[#123449]">
+          <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#23635d]">
+            <ShieldCheck size={18} /> {displayWarranty} year warranty
+            <span className="text-slate-300">·</span> {selectedThickness}
           </div>
-
-          {/* 10 Year Warranty Badge */}
-          <div className="shrink-0 flex flex-col items-center justify-center bg-[#0B1A2A] rounded-2xl p-3 sm:p-4 shadow-xl border border-[#1e3046] w-24 sm:w-28 relative overflow-hidden group">
-            <div className="absolute -top-6 -right-6 w-16 h-16 bg-[#7cb93e]/20 rounded-full blur-xl group-hover:bg-[#7cb93e]/30 transition-colors"></div>
-            <ShieldCheck className="w-6 h-6 sm:w-8 sm:h-8 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.4)] mb-1 z-10" strokeWidth={2} />
-            <div className="text-center z-10 relative">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 border-[2px] sm:border-[3px] border-[#7cb93e] border-b-transparent rounded-full opacity-80 pointer-events-none"></div>
-              <span className="block text-white font-black text-3xl sm:text-4xl leading-none tracking-tighter mt-1 drop-shadow-md">{displayWarranty}</span>
-              <span className="block text-white font-bold text-[9px] sm:text-[11px] tracking-[0.2em] uppercase mt-1 drop-shadow-sm">Year</span>
-            </div>
-            <div className="relative mt-2 z-10 w-[115%]">
-              <div className="absolute -left-1 -right-1 top-1/2 -translate-y-1/2 h-full bg-[#5a8b2a] -z-10 skew-y-3 shadow-md"></div>
-              <div className="bg-[#7cb93e] text-[#0B1A2A] text-[10px] sm:text-[11px] font-black uppercase px-1 py-1 text-center shadow-lg relative">
-                WARRANTY
-              </div>
-            </div>
-            <div className="text-[6px] sm:text-[7px] text-white/60 mt-2.5 z-10 font-medium tracking-wide text-center">Confidence in Every Sleep</div>
+          <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-semibold tracking-tight">
+            {product.displayName || product.title}
+          </h1>
+          <p className="mt-2 text-base text-slate-600">{product.displayFeel || activeVariant?.subtitle || product.subtitle}</p>
+          <div className="mt-5 flex flex-wrap items-baseline gap-3">
+            <span className="font-heading text-3xl font-bold">₹{displayPrice.toLocaleString('en-IN')}</span>
+            {displayOriginalPrice > displayPrice && <>
+              <del className="text-lg text-slate-500">₹{displayOriginalPrice.toLocaleString('en-IN')}</del>
+              <span className="text-sm font-semibold text-[#23635d]">Save ₹{(displayOriginalPrice - displayPrice).toLocaleString('en-IN', { maximumFractionDigits: 0 })}</span>
+            </>}
           </div>
-        </div>
+          <p className="mt-2 text-sm text-slate-600">
+            {selectedSubSize && <>{selectedSubSize.dim} · </>}₹{rate} per sq ft
+          </p>
+        </header>
 
         {/* Configuration: Size */}
         <div>
           <div className="flex justify-between items-center mb-3">
             <h3 className="text-sm font-bold text-[#0B1A2A]">Select Size</h3>
-            <button className="text-xs text-[#3b82f6] font-semibold hover:underline">Size Guide</button>
+            
           </div>
+          <details className="mb-4 text-sm text-slate-600"><summary className="cursor-pointer font-semibold">How to measure your cot</summary><p className="mt-2">Measure the inside length and width in inches. Choose the matching dimensions below or select a custom size.</p></details>
           <div className="grid grid-cols-2 gap-3">
             {sizes.map((size) => (
               <button
@@ -585,14 +534,14 @@ export function ProductInfo({
         <div className="flex flex-col gap-3 mt-2">
           <Button
             size="lg"
-            className="w-full bg-[#7cb93e] hover:bg-[#68a032] text-white h-14 rounded-xl font-bold text-base shadow-[0_8px_20px_-8px_rgba(124,185,62,0.6)] transition-all hover:-translate-y-0.5"
+            className="w-full bg-white border border-[#123449] hover:bg-slate-100 text-[#123449] h-14 rounded-full font-bold text-base"
             onClick={handleAddToCart}
           >
             Add to Cart — ₹{displayPrice.toLocaleString('en-IN')}
           </Button>
           <Button
             size="lg"
-            className="w-full bg-[#0682E4] hover:bg-[#7cb93e] text-white h-14 rounded-xl font-extrabold text-base shadow-md transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
+            className="w-full bg-[#123449] hover:bg-[#205470] text-white h-14 rounded-full font-bold text-base"
             onClick={() => {
               handleAddToCart();
               if (!session) {
@@ -603,7 +552,7 @@ export function ProductInfo({
               }
             }}
           >
-            <Zap className="w-5 h-5 text-[#7cb93e] fill-[#7cb93e]" /> Buy Now — Instant Checkout
+            Buy now
           </Button>
         </div>
 
@@ -761,10 +710,10 @@ export function ProductInfo({
             {/* Item Card */}
             <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex gap-4 items-center mb-5">
               {addedClarificationItem.image && (
-                <img src={addedClarificationItem.image} alt={addedClarificationItem.name} className="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0" />
+                <img src={addedClarificationItem.image} alt={product.displayName || addedClarificationItem.name} className="w-16 h-16 rounded-xl object-cover border border-slate-200 shrink-0" />
               )}
               <div className="flex-1 min-w-0">
-                <h4 className="font-extrabold text-base text-[#0B1A2A] truncate">{addedClarificationItem.name}</h4>
+                <h4 className="font-extrabold text-base text-[#0B1A2A] truncate">{product.displayName || addedClarificationItem.name}</h4>
                 <p className="text-xs text-slate-600 font-semibold mt-0.5">Size: <span className="text-[#0682E4] font-bold">{addedClarificationItem.size}</span></p>
                 <p className="text-sm font-black text-[#7cb93e] mt-1">₹{addedClarificationItem.price?.toLocaleString('en-IN')}</p>
               </div>

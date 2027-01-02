@@ -1,3 +1,4 @@
+import { featured, modelFor } from '@/lib/storefront';
 import { notFound } from 'next/navigation';
 import { connectDB } from '@/lib/db';
 import { Product as ProductModel } from '@/lib/models/Product';
@@ -194,8 +195,10 @@ export default async function ProductPage({ params }: PageProps) {
     notFound();
   }
 
+  const model = modelFor(product.slug);
+  const display = { ...product, displayName: model?.title || product.title, displayFeel: model?.feel };
   return (
-    <div className="min-h-screen bg-white pt-24 pb-16">
+    <div className="min-h-screen bg-white pt-32 pb-24">
 
       {/* Top Section: Breadcrumb + Gallery + Product Info */}
       <div className="container mx-auto px-4 lg:px-8">
@@ -205,72 +208,31 @@ export default async function ProductPage({ params }: PageProps) {
           <span>/</span>
           <a href="/collections" className="hover:text-[#7cb93e] transition-colors">Mattresses</a>
           <span>/</span>
-          <span className="text-[#0B1A2A] font-semibold">{product.title}</span>
+          <span className="text-[#0B1A2A] font-semibold">{display.displayName}</span>
         </div>
 
         {/* Main Product Display: 2 Columns */}
-        <ProductMainDisplay product={product} />
+        <ProductMainDisplay product={display} />
       </div>
 
 
 
-      {/* RELATED PRODUCTS SECTION */}
-      <section className="container mx-auto px-4 lg:px-8 pt-20 pb-10 border-t border-gray-100">
-        <div className="flex items-center justify-between mb-10">
-          <h2 className="text-3xl lg:text-4xl font-heading font-bold text-[#0B1A2A]">You May Also Like</h2>
-          <Link href="/collections" className="text-blue-500 font-semibold hover:text-blue-600 transition-colors">
-            View All Products &rarr;
-          </Link>
+      <section className="max-w-[1450px] mx-auto px-5 lg:px-12 pt-14 mt-14 border-t border-slate-200">
+        <div className="flex justify-between items-center flex-wrap gap-3 mb-8">
+          <h2 className="font-heading font-bold tracking-tight text-3xl text-[#123449]">Explore more mattresses</h2>
+          <Link href="/collections" className="underline underline-offset-4">View collection</Link>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {mergedCatalog.filter(p => p.slug !== slug).slice(0, 4).map((relatedProduct, i) => {
-            return (
-              <div key={i} className="bg-white rounded-3xl p-5 flex flex-col shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] group hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.15)] transition-shadow duration-500 border border-gray-100">
-                {/* Image */}
-                <div className="relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-50 mb-4">
-                  <Image src={relatedProduct.images[0]} alt={relatedProduct.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <button className="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-sm hover:text-red-500 transition-colors">
-                    <Heart className="w-4 h-4 text-[#64748b]" />
-                  </button>
-                </div>
-
-                {/* Content */}
-                <div className="flex-grow flex flex-col">
-                  <h3 className="font-heading font-extrabold text-lg text-transparent bg-clip-text bg-gradient-to-r from-[#0682E4] to-[#7cb93e] mb-1">{relatedProduct.title}</h3>
-                  <p className="text-blue-500 text-xs font-medium mb-3">
-                    {relatedProduct.subtitle}
-                  </p>
-
-                  <div className="flex flex-col gap-3 mt-auto pt-4">
-                    <div className="flex items-center gap-1.5 text-xs text-[#64748b] font-semibold">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#7cb93e]" />
-                      <span>{relatedProduct.warranty || 10}-Year Warranty</span>
-                    </div>
-                    <div className="text-sm font-medium text-[#0B1A2A] flex items-baseline gap-1.5">
-                      <span>From</span>
-                      {relatedProduct.originalPrice && (
-                        <span className="text-xs font-semibold text-gray-400 line-through">
-                          ₹{relatedProduct.originalPrice.toLocaleString('en-IN')}
-                        </span>
-                      )}
-                      <span className="text-xl font-bold text-[#7cb93e]">
-                        {relatedProduct.price || (relatedProduct.priceValue ? `₹${relatedProduct.priceValue.toLocaleString('en-IN')}` : '₹12,999')}
-                      </span>
-                    </div>
-                    <Link href={`/product/${relatedProduct.slug}`}>
-                      <button className="w-full bg-[#0682E4] hover:bg-[#7cb93e] text-white rounded-lg py-3 font-semibold transition-colors shadow-sm hover:shadow-md">
-                        View Details
-                      </button>
-                    </Link>
-                  </div>
-                </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {featured(mergedCatalog).filter(p => p.title !== display.displayName).slice(0,4).map(p =>
+            <Link key={p.slug} href={`/product/${p.slug}`} className="group text-[#123449]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                <Image src={p.images[0] || p.image} alt={p.title} fill sizes="(min-width:1024px) 24vw, (min-width:640px) 48vw, 94vw" className="object-cover transition-transform group-hover:scale-105" />
               </div>
-            );
-          })}
+              <h3 className="mt-4 text-xl font-heading font-bold">{p.title}</h3>
+              <p className="mt-1 text-sm text-slate-600">{p.feel}</p>
+            </Link>)}
         </div>
       </section>
-
     </div>
   );
 }

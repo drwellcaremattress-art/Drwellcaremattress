@@ -1,5 +1,6 @@
 "use client";
 
+import { featured } from '@/lib/storefront';
 import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -329,17 +330,9 @@ function ProductListingContent({
   }, [products, selectedTypes, selectedFirmnesses, selectedSizes, sortBy]);
 
   if (homeCollection) {
-    const models = [
-      ['Mona Lite', 'Mona Softy', 'Soft foam over a high-resilience foam base'],
-      ['Eco Latex', 'Eco Latex', 'Natural latex with a springy feel'],
-      ['Memory Dump', 'Memory Dump', 'Memory foam that follows your shape'],
-      ['Luxoria', 'Luxoria', 'Pocket springs with a cushioned foam top'],
-      ['Luxoria Latex', 'Luxoria Latex', 'Pocket springs with a natural latex top']
-    ];
-    const cards = models.flatMap(([source, title, feel]) => {
-      const item = products.find(p => p.title?.trim().toLowerCase() === source.toLowerCase());
-      return item ? [{ ...item, title, feel }] : [];
-    });
+    const query = headingTitle ? searchParams?.get('search')?.trim() || '' : '';
+    const group = headingTitle ? typeParam || '' : '';
+    const cards = featured(products, query, group);
     if (sortBy.startsWith('Price')) {
       cards.sort((a, b) => (a.priceValue - b.priceValue) * (sortBy === 'Price: Low to High' ? 1 : -1));
     }
@@ -347,7 +340,7 @@ function ProductListingContent({
       <section className="mx-auto max-w-[1450px] px-5 sm:px-8 lg:px-14 pt-10 sm:pt-16 pb-14 text-[#0B1A2A]" aria-labelledby="collection-title">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="collection-title" className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">Shop by comfort</h2>
+            <h2 id="collection-title" className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">{query ? 'Results for “' + query + '”' : group || 'Shop by comfort'}</h2>
           </div>
           <select aria-label="Sort mattresses" className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold"
             value={sortBy} onChange={e => setSortBy(e.target.value)}>
@@ -357,6 +350,7 @@ function ProductListingContent({
           </select>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {!cards.length && <p className="py-8">No matches. <Link href="/collections" className="underline">See all mattresses</Link></p>}
           {cards.map((product) => (
             <article key={product.slug} className="group flex min-w-0 flex-col bg-white">
               <div className="relative aspect-[4/3] rounded-2xl bg-slate-50 overflow-hidden">
